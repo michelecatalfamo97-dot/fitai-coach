@@ -208,7 +208,35 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-weight: 600;
+      font-weight: 700;
+    }
+
+    .ex-visual-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .ex-img {
+      width: 92px;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f171a;
+      flex-shrink: 0;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      background: rgba(20, 184, 166, 0.14);
+      color: #5eead4;
+      border: 1px solid rgba(20, 184, 166, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 6px;
     }
 
     .timer-bar {
@@ -277,7 +305,7 @@
   <header>
     <div class="brand">
       <span>FitAI Coach</span>
-      <span class="badge">v0.2 Gemini</span>
+      <span class="badge" id="phaseBadge">Massa • Monster 3</span>
     </div>
     <button class="icon-btn" onclick="switchTab('settings')">⚙️ API / Dati</button>
   </header>
@@ -292,39 +320,73 @@
         <div class="row" style="margin-top:0;">
           <button class="btn small" onclick="toggleTimer()">Avvia / Pausa</button>
           <button class="btn small secondary" onclick="resetTimer(90)">90s</button>
+          <button class="btn small secondary" onclick="resetTimer(60)">60s</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">Oggi — Giorno A (Spinte)</div>
-        <div class="muted">Registra i carichi e le ripetizioni completate per ricevere consigli da Gemini.</div>
+        <div class="card-title">Generatore Scheda Speediance Monster 3</div>
+        <div class="muted">Cambia fase in qualsiasi momento (Massa ora, Definizione dopo): la scheda si aggiorna di conseguenza.</div>
+
+        <div class="row" style="margin-top:0;">
+          <div style="flex:1;">
+            <label>Fase / Obiettivo attuale</label>
+            <select id="goalPhase" onchange="onPhaseChange()">
+              <option value="Massa">Massa (Ipertrofia)</option>
+              <option value="Definizione">Definizione (Densità & Ritmo)</option>
+              <option value="Forza">Forza</option>
+              <option value="Ricomposizione">Ricomposizione</option>
+            </select>
+          </div>
+          <div style="flex:1;">
+            <label>Giorni / settimana</label>
+            <select id="daysPerWeek">
+              <option value="3">3 giorni</option>
+              <option value="4" selected>4 giorni</option>
+              <option value="5">5 giorni</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Note / preferenze (es. focus petto/dorso, fastidi, accessori Monster 3)</label>
+        <input type="text" id="workoutNotes" placeholder="Es. Uso bilanciere smart, manubri e panca su Speediance Monster 3" />
+
         <div class="row">
-          <button class="btn ai-btn small" onclick="analyzeWorkoutWithAI()">✨ Analizza Scheda con AI</button>
+          <button class="btn ai-btn" onclick="generateCustomWorkoutWithAI()">✨ Genera e Carica Scheda con AI</button>
+          <button class="btn small secondary" onclick="applyPhaseTemplate()">Applica Template Fase</button>
         </div>
+
         <div class="ai-box" id="workoutAiBox">
-          💡 Inserisci la chiave API in Config e tocca "Analizza Scheda con AI" per ricevere consigli su progressione carichi e serie.
+          💡 Fase attiva: Massa su Speediance Monster 3. Quando passerai a Definizione, cambia il menu in alto e rigenera la scheda: serie, ripetizioni, recuperi ed esercizi si adatteranno automaticamente.
         </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" id="workoutTitle">Scheda Attiva — Fase Massa (Monster 3)</div>
+        <div class="muted" id="workoutSubtitle">Registra i carichi e guarda l'immagine dell'esercizio per ogni serie.</div>
         <div id="exerciseList"></div>
       </div>
 
       <div class="card">
-        <div class="card-title">Aggiungi Esercizio alla Scheda</div>
+        <div class="card-title">Aggiungi Esercizio Manuale</div>
         <label>Nome esercizio</label>
-        <input type="text" id="exName" placeholder="Es. Panca Piana Bilanciere" />
+        <input type="text" id="exName" placeholder="Es. Panca Piana Bilanciere Smart" />
         <div class="row" style="margin-top:0;">
           <div style="flex:1;">
             <label>Serie</label>
-            <input type="number" id="exSets" value="3" min="1" />
+            <input type="number" id="exSets" value="4" min="1" />
           </div>
           <div style="flex:1;">
             <label>Ripetizioni target</label>
             <input type="text" id="exReps" value="8-10" />
           </div>
           <div style="flex:1;">
-            <label>Peso (kg)</label>
+            <label>Peso / Resistenza (kg)</label>
             <input type="number" id="exWeight" step="0.5" value="60" />
           </div>
         </div>
+        <label>Modalità / Recupero Monster 3</label>
+        <input type="text" id="exMode" placeholder="Es. Standard / Rec. 90s / Cavo basso" />
         <div class="row">
           <button class="btn" onclick="addExercise()">+ Aggiungi Esercizio</button>
         </div>
@@ -349,7 +411,7 @@
           </div>
         </div>
         <div class="ai-box" id="mealAiBox">
-          🍽️ Scrivi una descrizione o carica una foto del piatto qui sotto e tocca "Stima con AI".
+          🍽️ Scrivi una descrizione o carica una foto del piatto qui sotto e tocca "Stima Macro con AI".
         </div>
       </div>
 
@@ -429,7 +491,7 @@
         <input type="password" id="geminiKeyInput" placeholder="Incolla qui la tua chiave..." />
 
         <label>Modello Gemini</label>
-        <input type="text" id="geminiModelInput" value="gemini-2.5-flash" />
+        <input type="text" id="geminiModelInput" value="gemini-3.8-flash" />
 
         <div class="row">
           <button class="btn" onclick="saveApiKey()">Salva Impostazioni AI</button>
@@ -465,17 +527,85 @@
     </button>
   </nav>
 
+  <input type="file" id="exPhotoPicker" accept="image/*" style="display:none;" onchange="onExercisePhotoPicked(this)" />
+
   <script>
-    const STORAGE_KEY = "fitai_coach_v02";
+    const STORAGE_KEY = "fitai_coach_v03_monster3";
+    let pickingPhotoForExId = null;
+
+    function makeExerciseIllustration(label, tag) {
+      const safeLabel = String(label || "Esercizio").slice(0, 18);
+      const safeTag = String(tag || "Monster 3").slice(0, 14);
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="240" height="190" viewBox="0 0 240 190">
+          <rect width="240" height="190" rx="18" fill="#132026"/>
+          <rect x="12" y="12" width="216" height="166" rx="14" fill="#1b2c34" stroke="#2f4752" stroke-width="2"/>
+          <circle cx="120" cy="64" r="14" fill="#5eead4"/>
+          <path d="M120 80 L120 122 M120 92 L82 106 M120 92 L158 106 M120 122 L95 154 M120 122 L145 154" stroke="#f1f5f9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="68" y1="106" x2="172" y2="106" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+          <text x="120" y="170" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="12" font-weight="700">${escapeHtml(safeTag)}</text>
+          <text x="120" y="34" text-anchor="middle" fill="#5eead4" font-family="sans-serif" font-size="11" font-weight="700">${escapeHtml(safeLabel)}</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const phaseTemplates = {
+      Massa: {
+        title: "Scheda Attiva — Fase Massa (Speediance Monster 3)",
+        subtitle: "Focus ipertrofia & progressione carichi • Recuperi 90–120s",
+        restSec: 90,
+        exercises: [
+          { id: 101, name: "Panca Piana Bilanciere Smart", sets: 4, reps: "8-10", weight: 65, mode: "Standard • Rec. 90s", lastDone: "9 rip (65 kg)" },
+          { id: 102, name: "Rematore Cavi / Bilanciere Monster", sets: 4, reps: "8-12", weight: 55, mode: "Standard • Rec. 90s", lastDone: "10 rip (55 kg)" },
+          { id: 103, name: "Lento Avanti Manubri Smart", sets: 3, reps: "8-12", weight: 22, mode: "Eccentrico • Rec. 90s", lastDone: "10 rip (22 kg)" },
+          { id: 104, name: "Squat con Bilanciere Smart", sets: 4, reps: "8-10", weight: 75, mode: "Standard • Rec. 120s", lastDone: "8 rip (75 kg)" }
+        ]
+      },
+      Definizione: {
+        title: "Scheda Attiva — Fase Definizione (Speediance Monster 3)",
+        subtitle: "Focus densità, controllo e ritmo • Recuperi 45–60s",
+        restSec: 60,
+        exercises: [
+          { id: 201, name: "Spinte Inclinata Manubri Smart", sets: 4, reps: "12-15", weight: 18, mode: "Ritmo costante • Rec. 60s", lastDone: "14 rip (18 kg)" },
+          { id: 202, name: "Pulley / Lat Cavi Monster 3", sets: 4, reps: "12-15", weight: 45, mode: "Ritmo costante • Rec. 60s", lastDone: "13 rip (45 kg)" },
+          { id: 203, name: "Alzate Laterali ai Cavi", sets: 4, reps: "15-20", weight: 8, mode: "Alta ripetizione • Rec. 45s", lastDone: "18 rip (8 kg)" },
+          { id: 204, name: "Affondi Inversi con Manubri", sets: 3, reps: "12-15/lato", weight: 16, mode: "Circuito/Ritmo • Rec. 60s", lastDone: "14 rip (16 kg)" }
+        ]
+      },
+      Forza: {
+        title: "Scheda Attiva — Fase Forza (Speediance Monster 3)",
+        subtitle: "Carichi elevati & tecnica pulita • Recuperi 120–150s",
+        restSec: 120,
+        exercises: [
+          { id: 301, name: "Panca Piana Bilanciere Smart", sets: 5, reps: "4-6", weight: 75, mode: "Forza • Rec. 120s", lastDone: "5 rip (75 kg)" },
+          { id: 302, name: "Squat Bilanciere Smart", sets: 5, reps: "4-6", weight: 85, mode: "Forza • Rec. 150s", lastDone: "5 rip (85 kg)" },
+          { id: 303, name: "Rematore Pesante Monster 3", sets: 4, reps: "6-8", weight: 65, mode: "Forza • Rec. 120s", lastDone: "6 rip (65 kg)" }
+        ]
+      },
+      Ricomposizione: {
+        title: "Scheda Attiva — Fase Ricomposizione (Speediance Monster 3)",
+        subtitle: "Equilibrio carichi e volume • Recuperi 75–90s",
+        restSec: 75,
+        exercises: [
+          { id: 401, name: "Panca Piana Bilanciere Smart", sets: 4, reps: "8-12", weight: 60, mode: "Standard • Rec. 75s", lastDone: "10 rip (60 kg)" },
+          { id: 402, name: "Rematore Cavi Monster 3", sets: 4, reps: "10-12", weight: 50, mode: "Standard • Rec. 75s", lastDone: "11 rip (50 kg)" },
+          { id: 403, name: "Goblet / Front Squat Cavi", sets: 3, reps: "10-12", weight: 35, mode: "Standard • Rec. 90s", lastDone: "12 rip (35 kg)" }
+        ]
+      }
+    };
 
     const defaultData = {
       apiKey: "",
-      model: "gemini-2.5-flash",
-      exercises: [
-        { id: 1, name: "Panca Piana Bilanciere", sets: 3, reps: "8-10", weight: 65, lastDone: "9 rip" },
-        { id: 2, name: "Lento Avanti Manubri", sets: 3, reps: "10-12", weight: 20, lastDone: "11 rip" },
-        { id: 3, name: "Dip / Pushdown Tricipiti", sets: 3, reps: "10-15", weight: 25, lastDone: "13 rip" }
-      ],
+      model: "gemini-3.8-flash",
+      goalPhase: "Massa",
+      daysPerWeek: "4",
+      workoutNotes: "",
+      workoutTitle: phaseTemplates.Massa.title,
+      workoutSubtitle: phaseTemplates.Massa.subtitle,
+      exercises: phaseTemplates.Massa.exercises.map(ex => ({
+        ...ex,
+        image: makeExerciseIllustration(ex.name, "Massa • M3")
+      })),
       meals: [
         { id: 1, desc: "Colazione: Fiocchi d'avena, albume e banana", kcal: 520, pro: 38, carb: 68, fat: 9 }
       ],
@@ -505,40 +635,83 @@
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("view-" + tabName).classList.add("active");
-      const navBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
-      if (navBtn) navBtn.classList.add("active");
+      const navBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`); if (navBtn) navBtn.classList.add("active"); }  function onPhaseChange() { const phase = document.getElementById("goalPhase").value; state.goalPhase = phase; document.getElementById("phaseBadge").textContent = `${phase} • Monster 3`;
+      document.getElementById("workoutAiBox").textContent =
+        `💡 Fase impostata su "${phase}" per Speediance Monster 3. Premi "Genera e Carica Scheda con AI" per una routine su misura oppure "Applica Template Fase".`;
+      saveState();
+    }
+
+    function applyPhaseTemplate() {
+      const phase = document.getElementById("goalPhase").value || "Massa";
+      const tpl = phaseTemplates[phase] || phaseTemplates.Massa;
+      state.goalPhase = phase;
+      state.workoutTitle = tpl.title;
+      state.workoutSubtitle = tpl.subtitle;
+      state.exercises = tpl.exercises.map((ex, idx) => ({
+        ...ex,
+        id: Date.now() + idx,
+        image: makeExerciseIllustration(ex.name, `${phase} • M3`)
+      }));
+      resetTimer(tpl.restSec || 90);
+      saveState();
+      renderAll();
     }
 
     function renderAll() {
-      renderExercises();
-      renderMeals();
-      renderPhysique();
-      document.getElementById("geminiKeyInput").value = state.apiKey || "";
-      document.getElementById("geminiModelInput").value = state.model || "gemini-2.5-flash";
-    }
-
-    function renderExercises() {
-      const container = document.getElementById("exerciseList");
-      container.innerHTML = "";
-      state.exercises.forEach(ex => {
+      document.getElementById("goalPhase").value = state.goalPhase || "Massa";
+      document.getElementById("daysPerWeek").value = state.daysPerWeek || "4";
+      document.getElementById("workoutNotes").value = state.workoutNotes || "";
+      document.getElementById("phaseBadge").textContent = `${state.goalPhase \vert{}\vert{} "Massa"} • Monster 3`; document.getElementById("workoutTitle").textContent = state.workoutTitle \vert{}\vert{} "Scheda Attiva (Monster 3)"; document.getElementById("workoutSubtitle").textContent = state.workoutSubtitle \vert{}\vert{} ""; renderExercises(); renderMeals(); renderPhysique(); document.getElementById("geminiKeyInput").value = state.apiKey \vert{}\vert{} ""; document.getElementById("geminiModelInput").value = state.model \vert{}\vert{} "gemini-3.8-flash"; }  function renderExercises() { const container = document.getElementById("exerciseList"); container.innerHTML = ""; state.exercises.forEach((ex, index) => { const imgSrc = ex.image \vert{}\vert{} makeExerciseIllustration(ex.name, `${state.goalPhase || "Massa"} • M3`);
         const div = document.createElement("div");
         div.className = "list-item";
         div.innerHTML = `
           <div class="list-top">
-            <span>${escapeHtml(ex.name)}</span>
+            <span>#${index + 1}${escapeHtml(ex.name)}</span>
             <span>${ex.weight} kg</span>
           </div>
-          <div class="muted" style="margin-top:4px;">
-            ${ex.sets} serie × ${escapeHtml(ex.reps)} rip • Ultimo log: ${escapeHtml(ex.lastDone || "-")}
+          <div class="ex-visual-row">
+            <img src="${imgSrc}" class="ex-img" alt="${escapeHtml(ex.name)}" />
+            <div style="flex:1;">
+              <div class="muted">
+                <strong>${ex.sets} serie</strong> ×${escapeHtml(ex.reps)} rip
+              </div>
+              <div class="muted" style="margin-top:2px;">
+                Ultimo log: ${escapeHtml(ex.lastDone || "-")}
+              </div>
+              <span class="pill-tag">${escapeHtml(ex.mode || "Speediance Monster 3")}</span>
+            </div>
           </div>
           <div class="row">
             <button class="btn small" onclick="adjustWeight(${ex.id}, 2.5)">+2.5 kg</button>
             <button class="btn small secondary" onclick="adjustWeight(${ex.id}, -2.5)">-2.5 kg</button>
             <button class="btn small secondary" onclick="logSet(${ex.id})">✓ Registra Serie</button>
+            <button class="btn small secondary" onclick="openExercisePhotoPicker(${ex.id})">🖼️ Foto</button>
           </div>
         `;
         container.appendChild(div);
       });
+    }
+
+    function openExercisePhotoPicker(exId) {
+      pickingPhotoForExId = exId;
+      const picker = document.getElementById("exPhotoPicker");
+      picker.value = "";
+      picker.click();
+    }
+
+    function onExercisePhotoPicked(input) {
+      const file = input.files && input.files[0];
+      if (!file || !pickingPhotoForExId) return;
+      const ex = state.exercises.find(e => e.id === pickingPhotoForExId);
+      if (!ex) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        ex.image = e.target.result;
+        saveState();
+        renderExercises();
+        pickingPhotoForExId = null;
+      };
+      reader.readAsDataURL(file);
     }
 
     function addExercise() {
@@ -546,19 +719,12 @@
       const sets = parseInt(document.getElementById("exSets").value, 10) || 3;
       const reps = document.getElementById("exReps").value.trim() || "8-12";
       const weight = parseFloat(document.getElementById("exWeight").value) || 0;
-      if (!name) return;
-
-      state.exercises.push({
-        id: Date.now(),
-        name,
-        sets,
-        reps,
-        weight,
-        lastDone: "Nuovo"
+      const mode = document.getElementById("exMode").value.trim() || `${state.goalPhase} • Monster 3`; if (!name) return;  state.exercises.push({ id: Date.now(), name, sets, reps, weight, mode, lastDone: "Nuovo", image: makeExerciseIllustration(name, `${state.goalPhase} • M3`)
       });
       saveState();
       renderExercises();
       document.getElementById("exName").value = "";
+      document.getElementById("exMode").value = "";
     }
 
     function adjustWeight(id, delta) {
@@ -577,7 +743,8 @@
         ex.lastDone = `${doneReps.trim()} rip (${ex.weight} kg)`;
         saveState();
         renderExercises();
-        resetTimer(90);
+        const defaultRest = state.goalPhase === "Definizione" ? 60 : 90;
+        resetTimer(defaultRest);
         if (!timerInterval) toggleTimer();
       }
     }
@@ -701,7 +868,7 @@
 
     function saveApiKey() {
       state.apiKey = document.getElementById("geminiKeyInput").value.trim();
-      state.model = (document.getElementById("geminiModelInput").value.trim() || "gemini-2.5-flash");
+      state.model = (document.getElementById("geminiModelInput").value.trim() || "gemini-3.8-flash");
       saveState();
       alert("Impostazioni AI salvate localmente sul telefono.");
     }
@@ -718,24 +885,27 @@
       if (!apiKey) {
         throw new Error("Inserisci prima la chiave API nella scheda Config (⚙️ API / Dati).");
       }
-      const model = (state.model || "gemini-2.5-flash").trim();
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const model = (state.model || "gemini-3.8-flash").trim();
+      const url = `https://generativelanguage.googleapis.com/v1beta/interactions?key=${encodeURIComponent(apiKey)}`;
 
-      const parts = [{ text: promptText }];
+      const inputParts = [];
       if (imageObj && imageObj.data && imageObj.mimeType) {
-        parts.push({
+        inputParts.push({
+          type: "image",
           inline_data: {
             mime_type: imageObj.mimeType,
             data: imageObj.data
           }
         });
       }
+      inputParts.push({ type: "text", text: promptText });
 
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          contents: [{ parts }]
+          model,
+          input: inputParts
         })
       });
 
@@ -745,8 +915,9 @@
         throw new Error(errMsg);
       }
 
-      const text = data?.candidates?.[0]?.content?.parts
-        ?.map(p => p.text || "")
+      const outputs = Array.isArray(data?.outputs) ? data.outputs : [];
+      const text = outputs
+        .map(item => item?.text || item?.content || "")
         .join("")
         .trim();
 
@@ -754,16 +925,67 @@
       return text;
     }
 
-    async function analyzeWorkoutWithAI() {
+    async function generateCustomWorkoutWithAI() {
       const box = document.getElementById("workoutAiBox");
-      box.textContent = "⏳ Analisi della scheda in corso con Gemini...";
+      const phase = document.getElementById("goalPhase").value || "Massa";
+      const days = document.getElementById("daysPerWeek").value || "4";
+      const notes = document.getElementById("workoutNotes").value.trim();
+
+      state.goalPhase = phase;
+      state.daysPerWeek = days;
+      state.workoutNotes = notes;
+      saveState();
+
+      box.textContent = `⏳ Generazione scheda ${phase} per Speediance Monster 3 con Gemini...`;
+
       try {
-        const summary = state.exercises
-          .map(e => `- ${e.name}: ${e.sets}x${e.reps} a ${e.weight} kg (ultimo log: ${e.lastDone || "-"})`)
-          .join("\n");
-        const prompt = `Sei un coach di forza e ipertrofia. Rispondi in italiano in modo pratico e conciso (massimo 6 righe). Analizza questa scheda e indica progressione carichi, recuperi o eventuali aggiustamenti:\n${summary}`;
-        const reply = await callGemini(prompt);
-        box.textContent = "✨ " + reply;
+        const prompt = `Sei un coach esperto di allenamento su Speediance Monster 3 (resistenza digitale, cavi, bilanciere smart, manubri smart, panca).
+Crea una scheda di allenamento completa e personalizzata per la fase "${phase}" (${days} giorni/settimana). Note utente: ${notes || "nessuna"}.
+Rispondi ESCLUSIVAMENTE con un oggetto JSON valido (senza markdown \`\`\`json) con questa struttura esatta:
+{
+  "title": "Titolo scheda",
+  "subtitle": "Breve descrizione fase e recuperi",
+  "restSec": 90,
+  "summary": "Breve consiglio del coach in 2 righe",
+  "exercises": [
+    {
+      "name": "Nome esercizio",
+      "sets": 4,
+      "reps": "8-10",
+      "weight": 50,
+      "mode": "Modalità Monster 3 • Rec. 90s"
+    }
+  ]
+}`;
+
+        const rawReply = await callGemini(prompt);
+        const cleaned = rawReply.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```$/i, "").trim();
+        const parsed = JSON.parse(cleaned);
+
+        if (!Array.isArray(parsed.exercises) || parsed.exercises.length === 0) {
+          throw new Error("La scheda generata non contiene esercizi validi.");
+        }
+
+        state.workoutTitle = parsed.title || `Scheda ${phase} — Speediance Monster 3`;
+        state.workoutSubtitle = parsed.subtitle || `Fase ${phase} • ${days} giorni/sett.`;
+        state.exercises = parsed.exercises.map((item, idx) => {
+          const exName = String(item.name || `Esercizio ${idx + 1}`);
+          return {
+            id: Date.now() + idx,
+            name: exName,
+            sets: parseInt(item.sets, 10) || 3,
+            reps: String(item.reps || "10-12"),
+            weight: parseFloat(item.weight) || 20,
+            mode: String(item.mode || `${phase} • Monster 3`),
+            lastDone: "Nuova scheda",
+            image: makeExerciseIllustration(exName, `${phase} • M3`)
+          };
+        });
+
+        resetTimer(parseInt(parsed.restSec, 10) || (phase === "Definizione" ? 60 : 90));
+        saveState();
+        renderAll();
+        box.textContent = "✅ " + (parsed.summary || `Scheda "${phase}" caricata per Speediance Monster 3.`);
       } catch (err) {
         box.textContent = "⚠️ " + err.message;
       }
@@ -778,7 +1000,7 @@
       }
       box.textContent = "⏳ Stima calorie e macronutrienti con Gemini...";
       try {
-        const prompt = `Sei un nutrizionista sportivo. Analizza il pasto${desc ? " descritto come: \"" + desc + "\"" : ""} e/o l'immagine allegata. Rispondi in italiano in modo chiaro e breve indicando stima di KCAL, PROTEINE (g), CARBOIDRATI (g), GRASSI (g) e un breve consiglio.`;
+        const prompt = `Sei un nutrizionista sportivo (fase attuale: ${state.goalPhase || "Massa"}). Analizza il pasto${desc ? " descritto come: \"" + desc + "\"" : ""} e/o l'immagine allegata. Rispondi in italiano in modo chiaro e breve indicando stima di KCAL, PROTEINE (g), CARBOIDRATI (g), GRASSI (g) e un breve consiglio coerente con la fase.`;
         const reply = await callGemini(prompt, attachedImages.meal);
         box.textContent = "🍽️ " + reply;
       } catch (err) {
@@ -793,7 +1015,7 @@
       const history = state.physique.slice(0, 5).map(p => `${p.date}: ${p.weight} kg (${p.note})`).join(" | ");
       box.textContent = "⏳ Analisi check fisico in corso con Gemini...";
       try {
-        const prompt = `Sei un coach di ricomposizione corporea. Rispondi in italiano in modo pratico e sintetico (massimo 6 righe). Peso attuale inserito: ${weight || "non indicato"} kg. Note: ${note || "nessuna"}. Storico recente: ${history || "nessuno"}. Commenta l'andamento e dai un consiglio operativo.`;
+        const prompt = `Sei un coach di ricomposizione corporea (fase attuale: ${state.goalPhase || "Massa"}). Rispondi in italiano in modo pratico e sintetico (massimo 6 righe). Peso attuale inserito: ${weight || "non indicato"} kg. Note: ${note || "nessuna"}. Storico recente: ${history || "nessuno"}. Commenta l'andamento e dai un consiglio operativo.`;
         const reply = await callGemini(prompt, attachedImages.phys);
         box.textContent = "📸 " + reply;
       } catch (err) {
