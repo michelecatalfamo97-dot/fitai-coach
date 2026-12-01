@@ -100,7 +100,7 @@
 
       <div class="card">
         <div class="card-title">Seduta del Giorno • Speediance Monster 3</div>
-        <div class="muted">Metodo Upper/Lower (frequenza ~2x/sett., volume e RIR bilanciati per evidenze).</div>
+        <div class="muted">Upper/Lower su 4 giorni con esercizi della libreria Monster 3 e criteri basati sulle evidenze.</div>
 
         <div class="row" style="margin-top:0;">
           <div style="flex:1;">
@@ -125,33 +125,33 @@
         </div>
 
         <label for="workoutNotes">Note / accessori Monster 3</label>
-        <input type="text" id="workoutNotes" placeholder="Es. Bilanciere smart, cavi, manubri, RIR 1-2" />
+        <input type="text" id="workoutNotes" placeholder="Es. Barbell, standard handles, triceps rope, ankle straps" />
 
         <div class="row">
           <button class="btn ai-btn" id="generateWorkoutBtn">Genera Seduta del Giorno con AI</button>
           <button class="btn small secondary" id="applyTemplateBtn">Template Giorno</button>
         </div>
 
-        <div class="ai-box" id="workoutAiBox">Programma Upper/Lower pronto. Scegli la fase e lo slot del giorno, poi premi "Genera Seduta del Giorno con AI" oppure "Template Giorno".</div>
+        <div class="ai-box" id="workoutAiBox">Libreria Monster 3 + schema Upper/Lower pronto. Scegli la fase e lo slot, poi premi "Template Giorno" oppure "Genera Seduta del Giorno con AI".</div>
       </div>
 
       <div class="card">
-        <div class="card-title" id="workoutTitle">Upper A - Massa (Speediance Monster 3)</div>
-        <div class="muted" id="workoutSubtitle">Immagine esercizio, serie, ripetizioni e carichi.</div>
+        <div class="card-title" id="workoutTitle">Upper A - Massa (Monster 3)</div>
+        <div class="muted" id="workoutSubtitle">Esercizi Monster 3, serie, ripetizioni, RIR e carichi.</div>
         <div id="exerciseList"></div>
       </div>
 
       <div class="card">
         <div class="card-title">Aggiungi Esercizio Manuale</div>
         <label for="exName">Nome esercizio</label>
-        <input type="text" id="exName" placeholder="Es. Panca Piana Bilanciere Smart" />
+        <input type="text" id="exName" placeholder="Es. Barbell Bench Press" />
         <div class="row" style="margin-top:0;">
           <div style="flex:1;"><label for="exSets">Serie</label><input type="number" id="exSets" value="4" min="1" /></div>
           <div style="flex:1;"><label for="exReps">Ripetizioni</label><input type="text" id="exReps" value="8-10" /></div>
           <div style="flex:1;"><label for="exWeight">Carico (kg)</label><input type="number" id="exWeight" step="0.5" value="60" /></div>
         </div>
         <label for="exMode">Modalita / RIR / Recupero Monster 3</label>
-        <input type="text" id="exMode" placeholder="Es. Standard - RIR 1-2 - Rec. 90s" />
+        <input type="text" id="exMode" placeholder="Es. Monster 3 • RIR 1-2 • Rec. 90s" />
         <div class="row"><button class="btn" id="addExerciseBtn">+ Aggiungi Esercizio</button></div>
       </div>
     </section>
@@ -233,7 +233,7 @@
   <input type="file" id="exPhotoPicker" accept="image/*" style="display:none;" />
 
   <script>
-    const STORAGE_KEY = "fitai_coach_ul_cal_v1";
+    const STORAGE_KEY = "fitai_coach_m3_ul_v2";
     let pickingPhotoForExId = null;
     let attachedImages = { meal: null, phys: null };
     let remainingSec = 90;
@@ -253,7 +253,7 @@
     function getDefaultSlotForIso(isoStr) {
       const parts = isoStr.split("-");
       const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-      const dow = dt.getDay(); // 0=Dom, 1=Lun, 2=Mar, 3=Mer, 4=Gio, 5=Ven, 6=Sab
+      const dow = dt.getDay();
       if (dow === 1) return "Upper A";
       if (dow === 2) return "Lower A";
       if (dow === 3) return "Riposo";
@@ -263,7 +263,7 @@
     }
 
     function makeExerciseIllustration(label, tag) {
-      const safeLabel = String(label || "Esercizio").replace(/[<>&"]/g, "").slice(0, 18);
+      const safeLabel = String(label || "Monster 3").replace(/[<>&"]/g, "").slice(0, 18);
       const safeTag = String(tag || "Monster 3").replace(/[<>&"]/g, "").slice(0, 14);
       const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="190" viewBox="0 0 240 190">' +
         '<rect width="240" height="190" rx="18" fill="#132026"/>' +
@@ -277,74 +277,76 @@
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
-    const upperLowerTemplates = {
+    // Esercizi reali della libreria Speediance Gym Monster 3 selezionati per efficacia (Upper/Lower, ~2x/sett., RIR 1-2)
+    const monster3UpperLower = {
       "Upper A": {
-        title: "Upper A (Spinta / Dorso) - Speediance Monster 3",
-        subtitle: "Frequenza ~2x/sett. • RIR 1-2 • Rec. 90s",
+        title: "Upper A (Petto / Dorso / Spalle) - Monster 3",
+        subtitle: "Multiarticolari stabili + cavi • RIR 1-2 • Rec. 90s",
         restSec: 90,
         exercises: [
-          { name: "Panca Piana Bilanciere Smart", sets: 4, reps: "8-10", weight: 65, mode: "Upper A • RIR 1-2 • Rec. 90s", lastDone: "9 rip (65 kg)" },
-          { name: "Rematore Cavi Monster 3", sets: 4, reps: "8-12", weight: 55, mode: "Upper A • RIR 1-2 • Rec. 90s", lastDone: "10 rip (55 kg)" },
-          { name: "Lento Avanti Manubri Smart", sets: 3, reps: "8-12", weight: 22, mode: "Upper A • RIR 1-2 • Rec. 90s", lastDone: "10 rip (22 kg)" },
-          { name: "Tricipiti ai Cavi Monster 3", sets: 3, reps: "10-15", weight: 25, mode: "Upper A • RIR 1 • Rec. 60s", lastDone: "12 rip (25 kg)" }
+          { name: "Barbell Bench Press", sets: 4, reps: "8-10", weight: 60, mode: "Monster 3 • RIR 1-2 • Rec. 90s", lastDone: "9 rip (60 kg)" },
+          { name: "Upper Body Forward Bend Row", sets: 4, reps: "8-12", weight: 50, mode: "Monster 3 • RIR 1-2 • Rec. 90s", lastDone: "10 rip (50 kg)" },
+          { name: "Incline Chest Press", sets: 3, reps: "8-12", weight: 45, mode: "Monster 3 • RIR 1-2 • Rec. 90s", lastDone: "10 rip (45 kg)" },
+          { name: "Cable Tricep Pushdown", sets: 3, reps: "10-15", weight: 25, mode: "Monster 3 • RIR 1 • Rec. 60s", lastDone: "12 rip (25 kg)" }
         ]
       },
       "Lower A": {
-        title: "Lower A (Quad / Gambe) - Speediance Monster 3",
+        title: "Lower A (Quadricipiti / Gambe / Core) - Monster 3",
         subtitle: "Focus quadricipiti & stabilita • RIR 1-2 • Rec. 120s",
         restSec: 120,
         exercises: [
-          { name: "Squat Bilanciere Smart", sets: 4, reps: "6-10", weight: 75, mode: "Lower A • RIR 1-2 • Rec. 120s", lastDone: "8 rip (75 kg)" },
-          { name: "Affondi Inversi Manubri Smart", sets: 3, reps: "10-12/lato", weight: 18, mode: "Lower A • RIR 1-2 • Rec. 90s", lastDone: "11 rip (18 kg)" },
-          { name: "Leg Extension Cavi Monster 3", sets: 3, reps: "12-15", weight: 40, mode: "Lower A • RIR 1 • Rec. 75s", lastDone: "14 rip (40 kg)" },
-          { name: "Plank / Core Monster 3", sets: 3, reps: "30-45s", weight: 0, mode: "Lower A • Core • Rec. 60s", lastDone: "40s" }
+          { name: "Barbell Squat", sets: 4, reps: "6-10", weight: 70, mode: "Monster 3 • RIR 1-2 • Rec. 120s", lastDone: "8 rip (70 kg)" },
+          { name: "Alternating Reverse Lunge", sets: 3, reps: "10-12/lato", weight: 30, mode: "Monster 3 • RIR 1-2 • Rec. 90s", lastDone: "11 rip (30 kg)" },
+          { name: "Cable Hip Abduction", sets: 3, reps: "12-15", weight: 20, mode: "Monster 3 • RIR 1 • Rec. 60s", lastDone: "14 rip (20 kg)" },
+          { name: "Pallof Press", sets: 3, reps: "10-12/lato", weight: 15, mode: "Monster 3 • Core • Rec. 60s", lastDone: "12 rip (15 kg)" }
         ]
       },
       "Upper B": {
-        title: "Upper B (Trazione / Spalle) - Speediance Monster 3",
-        subtitle: "Focus dorso, deltoidi laterali & bicipiti • RIR 1-2 • Rec. 90s",
+        title: "Upper B (Dorso / Deltoidi / Bicipiti) - Monster 3",
+        subtitle: "Richiamo dorso, alzate laterali & bicipiti • RIR 1-2 • Rec. 90s",
         restSec: 90,
         exercises: [
-          { name: "Lat Pulldown / Cavi Monster 3", sets: 4, reps: "8-12", weight: 55, mode: "Upper B • RIR 1-2 • Rec. 90s", lastDone: "10 rip (55 kg)" },
-          { name: "Spinte Inclinata Manubri Smart", sets: 3, reps: "8-12", weight: 24, mode: "Upper B • RIR 1-2 • Rec. 90s", lastDone: "10 rip (24 kg)" },
-          { name: "Alzate Laterali ai Cavi", sets: 4, reps: "12-15", weight: 9, mode: "Upper B • RIR 1 • Rec. 60s", lastDone: "14 rip (9 kg)" },
-          { name: "Curl Bicipiti Bilanciere Smart", sets: 3, reps: "10-12", weight: 28, mode: "Upper B • RIR 1 • Rec. 60s", lastDone: "11 rip (28 kg)" }
+          { name: "Bent-Over Alternating Row", sets: 4, reps: "8-12", weight: 40, mode: "Monster 3 • RIR 1-2 • Rec. 90s", lastDone: "10 rip (40 kg)" },
+          { name: "Standing Barbell Shoulder Press", sets: 3, reps: "8-10", weight: 40, mode: "Monster 3 • RIR 1-2 • Rec. 90s", lastDone: "9 rip (40 kg)" },
+          { name: "Cable Lateral Raise", sets: 4, reps: "12-15", weight: 8, mode: "Monster 3 • RIR 1 • Rec. 60s", lastDone: "14 rip (8 kg)" },
+          { name: "Standing One-Arm Bicep Curl", sets: 3, reps: "10-12", weight: 15, mode: "Monster 3 • RIR 1 • Rec. 60s", lastDone: "11 rip (15 kg)" }
         ]
       },
       "Lower B": {
-        title: "Lower B (Posteriore / Glutei) - Speediance Monster 3",
-        subtitle: "Focus femorali, glutei & catena posteriore • RIR 1-2 • Rec. 120s",
+        title: "Lower B (Catena Posteriore / Glutei) - Monster 3",
+        subtitle: "Focus femorali, glutei & polpacci • RIR 1-2 • Rec. 120s",
         restSec: 120,
         exercises: [
-          { name: "Stacco Rumeno Monster 3", sets: 4, reps: "8-10", weight: 70, mode: "Lower B • RIR 1-2 • Rec. 120s", lastDone: "9 rip (70 kg)" },
-          { name: "Leg Curl ai Cavi Monster 3", sets: 3, reps: "10-15", weight: 35, mode: "Lower B • RIR 1-2 • Rec. 75s", lastDone: "12 rip (35 kg)" },
-          { name: "Hip Thrust / Ponte Glutei Smart", sets: 3, reps: "10-12", weight: 80, mode: "Lower B • RIR 1-2 • Rec. 90s", lastDone: "11 rip (80 kg)" },
-          { name: "Calf Raise Smart Monster 3", sets: 3, reps: "12-15", weight: 50, mode: "Lower B • RIR 1 • Rec. 60s", lastDone: "14 rip (50 kg)" }
+          { name: "Two-Grip Deadlift", sets: 4, reps: "6-8", weight: 75, mode: "Monster 3 • RIR 1-2 • Rec. 120s", lastDone: "7 rip (75 kg)" },
+          { name: "Cable Glute Kickback", sets: 3, reps: "12-15/lato", weight: 22, mode: "Monster 3 • RIR 1-2 • Rec. 75s", lastDone: "14 rip (22 kg)" },
+          { name: "Standing Single-Leg Curl", sets: 3, reps: "10-12/lato", weight: 20, mode: "Monster 3 • RIR 1-2 • Rec. 75s", lastDone: "11 rip (20 kg)" },
+          { name: "Weighted Belt Calf Raise", sets: 3, reps: "12-15", weight: 45, mode: "Monster 3 • RIR 1 • Rec. 60s", lastDone: "14 rip (45 kg)" }
         ]
       },
       "Riposo": {
-        title: "Giorno di Riposo & Recupero Attivo",
-        subtitle: "Recupero muscolare e consolidamento progressioni",
+        title: "Giorno di Riposo & Recupero Attivo - Monster 3",
+        subtitle: "Recupero muscolare per sostenere i carichi del ciclo",
         restSec: 60,
         exercises: [
-          { name: "Mobilita Articolare & Camminata", sets: 1, reps: "20-30 min", weight: 0, mode: "Recupero attivo", lastDone: "Opzionale" }
+          { name: "Bodyweight Straight Leg Raise & Mobilita", sets: 2, reps: "12-15", weight: 0, mode: "Monster 3 • Recupero attivo", lastDone: "Opzionale" }
         ]
       }
     };
 
     const todayIso = toIsoDate(new Date());
+    const initSlot = getDefaultSlotForIso(todayIso);
 
     const defaultData = {
       apiKey: "",
       model: "gemini-3.8-flash",
       goalPhase: "Massa",
-      splitSlot: getDefaultSlotForIso(todayIso),
+      splitSlot: initSlot,
       selectedDate: todayIso,
       workoutNotes: "",
-      workoutTitle: upperLowerTemplates[getDefaultSlotForIso(todayIso)].title,
-      workoutSubtitle: upperLowerTemplates[getDefaultSlotForIso(todayIso)].subtitle,
-      exercises: upperLowerTemplates[getDefaultSlotForIso(todayIso)].exercises.map(function(ex, i) {
-        return Object.assign({}, ex, { id: 100 + i, image: makeExerciseIllustration(ex.name, "Massa - UL") });
+      workoutTitle: monster3UpperLower[initSlot].title,
+      workoutSubtitle: monster3UpperLower[initSlot].subtitle,
+      exercises: monster3UpperLower[initSlot].exercises.map(function(ex, i) {
+        return Object.assign({}, ex, { id: Date.now() + i, image: makeExerciseIllustration(ex.name, "Massa - " + initSlot) });
       }),
       calendarLogs: {},
       meals: [
@@ -383,16 +385,16 @@
     }
 
     function buildExercisesForSlot(slot, phase) {
-      const tpl = upperLowerTemplates[slot] || upperLowerTemplates["Upper A"];
+      const tpl = monster3UpperLower[slot] || monster3UpperLower["Upper A"];
       const mult = phase === "Definizione" ? 0.85 : (phase === "Forza" ? 1.1 : 1);
       return {
-        title: tpl.title.replace("Speediance Monster 3", phase + " - Monster 3"),
+        title: slot + " (" + phase + ") - Monster 3",
         subtitle: tpl.subtitle,
         restSec: tpl.restSec,
         exercises: tpl.exercises.map(function(ex, idx) {
           const adjWeight = ex.weight > 0 ? Math.max(2.5, Math.round((ex.weight * mult) * 2) / 2) : 0;
           return {
-            id: Date.now() + idx,
+            id: Date.now() + idx + Math.floor(Math.random() * 99),
             name: ex.name,
             sets: ex.sets,
             reps: ex.reps,
@@ -417,14 +419,13 @@
       resetTimer(built.restSec || 90);
       saveState();
       renderAll();
-      document.getElementById("workoutAiBox").textContent = 'Caricato "' + slot + '" (' + phase + ') con schema Upper/Lower basato sulle evidenze.';
+      document.getElementById("workoutAiBox").textContent = 'Aggiornata scheda "' + slot + '" (' + phase + ') con esercizi Speediance Monster 3.';
     }
 
     function renderCalendar() {
       const grid = document.getElementById("calendarGrid");
       grid.innerHTML = "";
       const base = new Date();
-      // Mostra 4 giorni passati, oggi, e 9 giorni futuri (14 giorni totali)
       for (let offset = -4; offset <= 9; offset++) {
         const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + offset);
         const iso = toIsoDate(d);
@@ -455,7 +456,7 @@
       const info = document.getElementById("calSelectedInfo");
       const detail = document.getElementById("calDayDetail");
       const statusText = (log && log.done)
-        ? ("Eseguito (" + (log.phase || state.goalPhase) + " • " + (log.title || slot) + ")")
+        ? ("Eseguito (" + (log.phase || state.goalPhase) + " • " + (log.slot || slot) + ")")
         : (iso < todayIso ? "Passato non segnato • Programmato: " + slot : (iso === todayIso ? "Oggi • Programmato: " + slot : "Futuro • Programmato: " + slot));
       info.textContent = "Data " + iso + ": " + statusText;
 
@@ -513,7 +514,7 @@
       const container = document.getElementById("exerciseList");
       container.innerHTML = "";
       state.exercises.forEach(function(ex, index) {
-        const imgSrc = ex.image || makeExerciseIllustration(ex.name, (state.goalPhase || "Massa") + " - UL");
+        const imgSrc = ex.image || makeExerciseIllustration(ex.name, (state.goalPhase || "Massa") + " - M3");
         const div = document.createElement("div");
         div.className = "list-item";
         div.innerHTML =
@@ -590,7 +591,7 @@
         weight: weight,
         mode: mode,
         lastDone: "Nuovo",
-        image: makeExerciseIllustration(name, (state.goalPhase || "Massa") + " - UL")
+        image: makeExerciseIllustration(name, (state.goalPhase || "Massa") + " - M3")
       });
       saveState();
       renderExercises();
@@ -732,15 +733,15 @@
       state.splitSlot = slot;
       state.workoutNotes = notes;
       saveState();
-      box.textContent = "Generazione seduta " + slot + " (" + phase + ") basata sulle evidenze scientifiche...";
+      box.textContent = "Generazione seduta " + slot + " (" + phase + ") per Speediance Monster 3...";
       try {
-        const prompt = 'Crea la seduta giornaliera "' + slot + '" di un programma Upper/Lower su 4 giorni per Speediance Monster 3 in fase "' + phase + '", seguendo le evidenze scientifiche (frequenza ~2x/sett., volume settimanale bilanciato, RIR 1-2, progressione). Note: ' + (notes || "nessuna") + '. Rispondi SOLO con JSON valido senza markdown: {"title":"...","subtitle":"...","restSec":90,"summary":"...","exercises":[{"name":"...","sets":4,"reps":"8-10","weight":50,"mode":"..."}]}';
+        const prompt = 'Crea la seduta giornaliera "' + slot + '" di un programma Upper/Lower su 4 giorni usando esercizi reali della libreria Speediance Gym Monster 3 in fase "' + phase + '", seguendo le evidenze scientifiche (frequenza ~2x/sett., volume settimanale bilanciato, RIR 1-2, progressione). Note/accessori: ' + (notes || "nessuna") + '. Rispondi SOLO con JSON valido senza markdown: {"title":"...","subtitle":"...","restSec":90,"summary":"...","exercises":[{"name":"...","sets":4,"reps":"8-10","weight":50,"mode":"..."}]}';
         const raw = await callGemini(prompt, null);
         const cleaned = raw.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```$/i, "").trim();
         const parsed = JSON.parse(cleaned);
         if (!Array.isArray(parsed.exercises) || parsed.exercises.length === 0) throw new Error("Nessun esercizio ricevuto.");
-        state.workoutTitle = parsed.title || (slot + " • " + phase + " - Monster 3");
-        state.workoutSubtitle = parsed.subtitle || ("Upper/Lower • " + phase + " • RIR 1-2");
+        state.workoutTitle = parsed.title || (slot + " (" + phase + ") - Monster 3");
+        state.workoutSubtitle = parsed.subtitle || ("Upper/Lower • Monster 3 • RIR 1-2");
         state.exercises = parsed.exercises.map(function(item, idx) {
           const exName = String(item.name || ("Esercizio " + (idx + 1)));
           return {
@@ -749,7 +750,7 @@
             sets: parseInt(item.sets, 10) || 3,
             reps: String(item.reps || "8-12"),
             weight: parseFloat(item.weight) || 20,
-            mode: String(item.mode || (slot + " • RIR 1-2")),
+            mode: String(item.mode || ("Monster 3 • RIR 1-2")),
             lastDone: "Nuova seduta",
             image: makeExerciseIllustration(exName, phase + " - " + slot)
           };
