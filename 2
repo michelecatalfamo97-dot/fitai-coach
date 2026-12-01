@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitAI Coach</title>
+  <style>
+    :root {
+      --bg: #0f171a;
+      --surface: #182328;
+      --surface-2: #213037;
+      --primary: #14b8a6;
+      --primary-dark: #0f766e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent-ai: #f59e0b;
+      --border: #2c3e47;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      line-height: 1.45;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      background: rgba(20, 184, 166, 0.16);
+      color: #5eead4;
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    main {
+      padding: 16px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .ai-box {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin: 12px 0;
+      font-size: 0.88rem;
+      color: #fde68a;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.05rem;
+      color: #5eead4;
+    }
+
+    .stat span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      margin-top: 6px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #06201d;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .btn.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn.small {
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      flex: initial;
+    }
+
+    .list-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .list-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .timer-bar {
+      background: var(--surface-2);
+      border: 1px solid var(--primary-dark);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .timer-val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #5eead4;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px;
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.74rem;
+      padding: 5px 2px;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+
+    .nav-btn.active {
+      color: #5eead4;
+      background: rgba(20, 184, 166, 0.12);
+      font-weight: 700;
+    }
+
+    .preview-img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>FitAI Coach</span>
+      <span class="badge">v0.1 Scheletro</span>
+    </div>
+    <button class="icon-btn" onclick="switchTab('settings')">⚙️ API / Dati</button>
+  </header>
+
+  <main>
+    <section id="view-workout" class="view active">
+      <div class="timer-bar">
+        <div>
+          <div class="muted">Timer Recupero</div>
+          <div class="timer-val" id="timerDisplay">01:30</div>
+        </div>
+        <div class="row" style="margin-top:0;">
+          <button class="btn small" onclick="toggleTimer()">Avvia / Pausa</button>
+          <button class="btn small secondary" onclick="resetTimer(90)">90s</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Oggi — Giorno A (Spinte)</div>
+        <div class="muted">Registra i carichi e le ripetizioni completate per preparare la progressione.</div>
+        <div class="ai-box" id="workoutAiBox">
+          💡 <strong>AI Coach (pronto per Fase 2):</strong> Completa le serie con il carico attuale; quando colleghi la chiave Gemini analizzerò i tuoi carichi per dirti quando aumentare il peso o cambiare scheda.
+        </div>
+        <div id="exerciseList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Aggiungi Esercizio alla Scheda</div>
+        <label>Nome esercizio</label>
+        <input type="text" id="exName" placeholder="Es. Panca Piana Bilanciere" />
+        <div class="row" style="margin-top:0;">
+          <div style="flex:1;">
+            <label>Serie</label>
+            <input type="number" id="exSets" value="3" min="1" />
+          </div>
+          <div style="flex:1;">
+            <label>Ripetizioni target</label>
+            <input type="text" id="exReps" value="8-10" />
+          </div>
+          <div style="flex:1;">
+            <label>Peso (kg)</label>
+            <input type="number" id="exWeight" step="0.5" value="60" />
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn" onclick="addExercise()">+ Aggiungi Esercizio</button>
+        </div>
+      </div>
+    </section>
+    <section id="view-meals" class="view">
+      <div class="card">
+        <div class="card-title">Diario Pasti di Oggi</div>
+        <div class="muted">Carica una foto o inserisci manualmente calorie e macro.</div>
+        <div class="stat-grid">
+          <div class="stat">
+            <strong id="totalKcal">0</strong>
+            <span>kcal</span>
+          </div>
+          <div class="stat">
+            <strong id="totalPro">0g</strong>
+            <span>Proteine</span>
+          </div>
+          <div class="stat">
+            <strong id="totalCarbFat">0g / 0g</strong>
+            <span>Carb / Grassi</span>
+          </div>
+        </div>
+        <div class="ai-box">
+          🍽️ <strong>AI Nutrizione:</strong> Nella Fase 2 potrai scattare una foto al piatto e ricevere una stima automatica dei macronutrienti.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Registra un Pasto</div>
+        <label>Descrizione pasto</label>
+        <input type="text" id="mealDesc" placeholder="Es. Riso basmati, pollo e olio EVO" />
+
+        <label>Foto del pasto (opzionale)</label>
+        <input type="file" id="mealPhoto" accept="image/*" onchange="previewImage(this, 'mealPreview')" />
+        <img id="mealPreview" class="preview-img" alt="Anteprima pasto" />
+
+        <div class="row" style="margin-top:0;">
+          <div style="flex:1;">
+            <label>Calorie (kcal)</label>
+            <input type="number" id="mealKcal" placeholder="550" />
+          </div>
+          <div style="flex:1;">
+            <label>Proteine (g)</label>
+            <input type="number" id="mealPro" placeholder="40" />
+          </div>
+        </div>
+        <div class="row" style="margin-top:0;">
+          <div style="flex:1;">
+            <label>Carboidrati (g)</label>
+            <input type="number" id="mealCarb" placeholder="65" />
+          </div>
+          <div style="flex:1;">
+            <label>Grassi (g)</label>
+            <input type="number" id="mealFat" placeholder="14" />
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn" onclick="addMeal()">Salva Pasto</button>
+        </div>
+      </div>
+
+      <div id="mealList"></div>
+    </section>
+
+    <section id="view-physique" class="view">
+      <div class="card">
+        <div class="card-title">Check Fisico & Peso</div>
+        <div class="muted">Tieni traccia del peso corporeo e delle foto progresso.</div>
+        <div class="ai-box">
+          📸 <strong>AI Check Fisico:</strong> Nella Fase 2 confronterà i tuoi check nel tempo per commentare andamento del peso e composizione corporea.
+        </div>
+
+        <label>Peso attuale (kg)</label>
+        <input type="number" id="physWeight" step="0.1" placeholder="Es. 76.4" />
+
+        <label>Nota / sensazioni</label>
+        <input type="text" id="physNote" placeholder="Es. Energia alta, buon recupero" />
+
+        <label>Foto progresso (opzionale)</label>
+        <input type="file" id="physPhoto" accept="image/*" onchange="previewImage(this, 'physPreview')" />
+        <img id="physPreview" class="preview-img" alt="Anteprima fisico" />
+
+        <div class="row">
+          <button class="btn" onclick="addPhysiqueLog()">Salva Check</button>
+        </div>
+      </div>
+
+      <div id="physiqueList"></div>
+    </section>
+
+    <section id="view-settings" class="view">
+      <div class="card">
+        <div class="card-title">Chiave API Gemini (Fase 2)</div>
+        <div class="muted">Verrà salvata solo nella memoria locale del tuo telefono.</div>
+        <label>Google AI Studio API Key</label>
+        <input type="password" id="geminiKeyInput" placeholder="Incolla qui la chiave AIza..." />
+        <div class="row">
+          <button class="btn" onclick="saveApiKey()">Salva Chiave</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Gestione Dati Locali</div>
+        <div class="muted">Tutti i dati restano sul dispositivo. Puoi ripristinare i dati iniziali se necessario.</div>
+        <div class="row">
+          <button class="btn secondary" onclick="resetDemoData()">Ripristina Dati Esempio</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="workout" onclick="switchTab('workout')">
+      <span>🏋️</span>
+      <span>Scheda</span>
+    </button>
+    <button class="nav-btn" data-tab="meals" onclick="switchTab('meals')">
+      <span>🥗</span>
+      <span>Pasti</span>
+    </button>
+    <button class="nav-btn" data-tab="physique" onclick="switchTab('physique')">
+      <span>📈</span>
+      <span>Fisico</span>
+    </button>
+    <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
+      <span>⚙️</span>
+      <span>Config</span>
+    </button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "fitai_coach_v01";
+
+    const defaultData = {
+      apiKey: "",
+      exercises: [
+        { id: 1, name: "Panca Piana Bilanciere", sets: 3, reps: "8-10", weight: 65, lastDone: "9 rip" },
+        { id: 2, name: "Lento Avanti Manubri", sets: 3, reps: "10-12", weight: 20, lastDone: "11 rip" },
+        { id: 3, name: "Dip / Pushdown Tricipiti", sets: 3, reps: "10-15", weight: 25, lastDone: "13 rip" }
+      ],
+      meals: [
+        { id: 1, desc: "Colazione: Fiocchi d'avena, albume e banana", kcal: 520, pro: 38, carb: 68, fat: 9 }
+      ],
+      physique: [
+        { id: 1, date: "Oggi", weight: 76.5, note: "Check iniziale" }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultData);
+        return { ...structuredClone(defaultData), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(defaultData);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("view-" + tabName).classList.add("active");
+      const navBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+      if (navBtn) navBtn.classList.add("active");
+    }
+
+    function renderAll() {
+      renderExercises();
+      renderMeals();
+      renderPhysique();
+      document.getElementById("geminiKeyInput").value = state.apiKey || "";
+    }
+
+    function renderExercises() {
+      const container = document.getElementById("exerciseList");
+      container.innerHTML = "";
+      state.exercises.forEach(ex => {
+        const div = document.createElement("div");
+        div.className = "list-item";
+        div.innerHTML = `
+          <div class="list-top">
+            <span>${escapeHtml(ex.name)}</span>
+            <span>${ex.weight} kg</span>
+          </div>
+          <div class="muted" style="margin-top:4px;">
+            ${ex.sets} serie × ${escapeHtml(ex.reps)} rip • Ultimo log: ${escapeHtml(ex.lastDone || "-")}
+          </div>
+          <div class="row">
+            <button class="btn small" onclick="adjustWeight(${ex.id}, 2.5)">+2.5 kg</button>
+            <button class="btn small secondary" onclick="adjustWeight(${ex.id}, -2.5)">-2.5 kg</button>
+            <button class="btn small secondary" onclick="logSet(${ex.id})">✓ Registra Serie</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function addExercise() {
+      const name = document.getElementById("exName").value.trim();
+      const sets = parseInt(document.getElementById("exSets").value, 10) || 3;
+      const reps = document.getElementById("exReps").value.trim() || "8-12";
+      const weight = parseFloat(document.getElementById("exWeight").value) || 0;
+      if (!name) return;
+
+      state.exercises.push({
+        id: Date.now(),
+        name,
+        sets,
+        reps,
+        weight,
+        lastDone: "Nuovo"
+      });
+      saveState();
+      renderExercises();
+      document.getElementById("exName").value = "";
+    }
+
+    function adjustWeight(id, delta) {
+      const ex = state.exercises.find(e => e.id === id);
+      if (!ex) return;
+      ex.weight = Math.max(0, +(ex.weight + delta).toFixed(1));
+      saveState();
+      renderExercises();
+    }
+
+    function logSet(id) {
+      const ex = state.exercises.find(e => e.id === id);
+      if (!ex) return;
+      const doneReps = prompt(`Quante ripetizioni hai fatto con ${ex.weight} kg su "${ex.name}"?`, ex.reps);
+      if (doneReps !== null && doneReps.trim() !== "") {
+        ex.lastDone = `${doneReps.trim()} rip (${ex.weight} kg)`;
+        saveState();
+        renderExercises();
+        resetTimer(90);
+        if (!timerInterval) toggleTimer();
+      }
+    }
+
+    function addMeal() {
+      const desc = document.getElementById("mealDesc").value.trim();
+      const kcal = parseInt(document.getElementById("mealKcal").value, 10) || 0;
+      const pro = parseInt(document.getElementById("mealPro").value, 10) || 0;
+      const carb = parseInt(document.getElementById("mealCarb").value, 10) || 0;
+      const fat = parseInt(document.getElementById("mealFat").value, 10) || 0;
+      if (!desc && kcal === 0) return;
+
+      state.meals.unshift({
+        id: Date.now(),
+        desc: desc || "Pasto registrato",
+        kcal,
+        pro,
+        carb,
+        fat
+      });
+      saveState();
+      renderMeals();
+      document.getElementById("mealDesc").value = "";
+      document.getElementById("mealKcal").value = "";
+      document.getElementById("mealPro").value = "";
+      document.getElementById("mealCarb").value = "";
+      document.getElementById("mealFat").value = "";
+    }
+
+    function renderMeals() {
+      const list = document.getElementById("mealList");
+      list.innerHTML = "";
+      let sumKcal = 0, sumPro = 0, sumCarb = 0, sumFat = 0;
+
+      state.meals.forEach(m => {
+        sumKcal += m.kcal;
+        sumPro += m.pro;
+        sumCarb += m.carb;
+        sumFat += m.fat;
+
+        const div = document.createElement("div");
+        div.className = "list-item";
+        div.innerHTML = `
+          <div class="list-top">
+            <span>${escapeHtml(m.desc)}</span>
+            <span>${m.kcal} kcal</span>
+          </div>
+          <div class="muted" style="margin-top:4px;">
+            P: ${m.pro}g • C: ${m.carb}g • G: ${m.fat}g
+          </div>
+        `;
+        list.appendChild(div);
+      });
+
+      document.getElementById("totalKcal").textContent = sumKcal;
+      document.getElementById("totalPro").textContent = sumPro + "g";
+      document.getElementById("totalCarbFat").textContent = `${sumCarb}g / ${sumFat}g`;
+    }
+
+    function addPhysiqueLog() {
+      const weight = parseFloat(document.getElementById("physWeight").value);
+      const note = document.getElementById("physNote").value.trim();
+      if (!weight) return;
+
+      const today = new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit" });
+      state.physique.unshift({
+        id: Date.now(),
+        date: today,
+        weight,
+        note: note || "Check registrato"
+      });
+      saveState();
+      renderPhysique();
+      document.getElementById("physWeight").value = "";
+      document.getElementById("physNote").value = "";
+    }
+
+    function renderPhysique() {
+      const list = document.getElementById("physiqueList");
+      list.innerHTML = "";
+      state.physique.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "list-item";
+        div.innerHTML = `
+          <div class="list-top">
+            <span>${p.weight} kg</span>
+            <span class="muted">${escapeHtml(p.date)}</span>
+          </div>
+          <div class="muted" style="margin-top:4px;">${escapeHtml(p.note)}</div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function previewImage(input, imgId) {
+      const img = document.getElementById(imgId);
+      const file = input.files && input.files[0];
+      if (!file) {
+        img.style.display = "none";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = e => {
+        img.src = e.target.result;
+        img.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveApiKey() {
+      state.apiKey = document.getElementById("geminiKeyInput").value.trim();
+      saveState();
+      alert("Chiave salvata localmente sul telefono.");
+    }
+
+    function resetDemoData() {
+      state = structuredClone(defaultData);
+      saveState();
+      renderAll();
+      alert("Dati di esempio ripristinati.");
+    }
+
+    let remainingSec = 90;
+    let timerInterval = null;
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(remainingSec / 60)).padStart(2, "0");
+      const s = String(remainingSec % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        return;
+      }
+      timerInterval = setInterval(() => {
+        if (remainingSec > 0) {
+          remainingSec--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          alert("Recupero terminato!");
+        }
+      }, 1000);
+    }
+
+    function resetTimer(sec) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      remainingSec = sec;
+      updateTimerDisplay();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    renderAll();
+    updateTimerDisplay();
+  </script>
+</body>
+</html>
