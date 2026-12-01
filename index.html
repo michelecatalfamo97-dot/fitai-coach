@@ -17,29 +17,34 @@
       --muted: #94a3b8;
       --border: #2c3e47;
       --done: #22c55e;
+      --warn: #f59e0b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 84px; line-height: 1.45; }
-    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 20; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
-    .badge { font-size: 0.7rem; background: rgba(20,184,166,0.16); color: #5eead4; border: 1px solid rgba(20,184,166,0.35); padding: 2px 7px; border-radius: 999px; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 20; gap: 8px; }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.02rem; }
+    .badge { font-size: 0.68rem; background: rgba(20,184,166,0.16); color: #5eead4; border: 1px solid rgba(20,184,166,0.35); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
     .icon-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; font-size: 0.82rem; cursor: pointer; }
     main { padding: 16px; max-width: 680px; margin: 0 auto; }
     .view { display: none; }
     .view.active { display: block; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    .card-top-flex { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
     .muted { color: var(--muted); font-size: 0.88rem; }
     .ai-box { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.35); border-radius: 12px; padding: 11px 12px; margin: 12px 0; font-size: 0.88rem; color: #fde68a; white-space: pre-line; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
     .stat { background: var(--surface-2); border-radius: 12px; padding: 10px; text-align: center; }
-    .stat strong { display: block; font-size: 1.05rem; color: #5eead4; }
-    .stat span { font-size: 0.75rem; color: var(--muted); }
+    .stat strong { display: block; font-size: 1.02rem; color: #5eead4; }
+    .stat span { font-size: 0.74rem; color: var(--muted); }
     input, select { width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.92rem; margin-top: 6px; }
     label { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 10px; }
     .btn { background: var(--primary); color: #06201d; border: none; border-radius: 11px; padding: 10px 14px; font-weight: 700; font-size: 0.9rem; cursor: pointer; flex: 1; }
-    .btn.ai-btn { background: #f59e0b; color: #1f1300; }
+    .btn.ai-btn { background: var(--warn); color: #1f1300; }
     .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .btn.small { padding: 7px 11px; font-size: 0.8rem; flex: initial; }
     .list-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 10px; }
@@ -47,6 +52,7 @@
     .ex-visual-row { display: flex; gap: 12px; align-items: center; margin-top: 10px; }
     .ex-img { width: 92px; height: 76px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); background: #0f171a; flex-shrink: 0; }
     .pill-tag { display: inline-block; font-size: 0.74rem; background: rgba(20,184,166,0.14); color: #5eead4; border: 1px solid rgba(20,184,166,0.3); padding: 2px 8px; border-radius: 999px; margin-top: 6px; }
+    .prog-tip { display: inline-block; font-size: 0.73rem; background: rgba(245,158,11,0.12); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); padding: 2px 8px; border-radius: 999px; margin-top: 6px; margin-left: 4px; }
     .timer-bar { background: var(--surface-2); border: 1px solid var(--primary-dark); border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .timer-val { font-size: 1.3rem; font-weight: 800; color: #5eead4; font-variant-numeric: tabular-nums; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
@@ -57,18 +63,160 @@
     .cal-sub { font-size: 0.62rem; color: var(--muted); line-height: 1.1; }
     .cal-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--border); }
     .cal-cell.done .cal-dot { background: var(--done); }
-    .cal-cell.future .cal-dot { background: #f59e0b; }
+    .cal-cell.future .cal-dot { background: var(--warn); }
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 6px; z-index: 20; }
     .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.74rem; padding: 5px 2px; cursor: pointer; border-radius: 10px; }
     .nav-btn.active { color: #5eead4; background: rgba(20,184,166,0.12); font-weight: 700; }
     .preview-img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 12px; margin-top: 10px; border: 1px solid var(--border); display: none; }
+    .chart-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-top: 12px; }
+    .circ-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .circ-chip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; }
+    .circ-chip strong { color: #5eead4; }
+
+    /* Tendina laterale */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 40; display: none; }
+    .drawer-backdrop.open { display: block; }
+    .drawer { position: fixed; top: 0; left: -300px; width: 288px; max-width: 82vw; height: 100%; background: var(--surface); border-right: 1px solid var(--border); z-index: 50; padding: 18px 14px; transition: left 0.22s ease; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
+    .drawer.open { left: 0; }
+    .profile-tile { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; align-items: center; gap: 12px; cursor: pointer; margin-bottom: 14px; }
+    .avatar-circle { width: 46px; height: 46px; border-radius: 999px; background: rgba(20,184,166,0.18); border: 1px solid var(--primary); color: #5eead4; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 800; flex-shrink: 0; }
+    .drawer-item { width: 100%; text-align: left; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 11px 12px; font-size: 0.9rem; font-weight: 600; cursor: pointer; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+
+    /* Finestra modale profilo */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 60; display: none; align-items: center; justify-content: center; padding: 14px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto; }
   </style>
 </head>
 <body>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="sideDrawer">
+    <div>
+      <div class="profile-tile" id="openProfileModalBtn">
+        <div class="avatar-circle" id="drawerAvatar">👤</div>
+        <div style="flex:1;">
+          <div style="font-weight:700; font-size:0.95rem;" id="drawerProfileName">Profilo Atleta</div>
+          <div class="muted" id="drawerProfileMeta">Tocca per inserire dati e misure</div>
+        </div>
+      </div>
+
+      <button class="drawer-item" id="drawerCalBtn">
+        <span>📅 Calendario (Più Settimane)</span>
+        <span class="muted">→</span>
+      </button>
+      <button class="drawer-item" data-nav-drawer="workout">
+        <span>🏋️ Scheda Upper / Lower</span>
+        <span class="muted">→</span>
+      </button>
+      <button class="drawer-item" data-nav-drawer="meals">
+        <span>🥗 Diario Pasti & Macro</span>
+        <span class="muted">→</span>
+      </button>
+      <button class="drawer-item" data-nav-drawer="physique">
+        <span>⚖️ Check Fisico & Grafico</span>
+        <span class="muted">→</span>
+      </button>
+      <button class="drawer-item" data-nav-drawer="settings">
+        <span>⚙️ Config, AI & Backup</span>
+        <span class="muted">→</span>
+      </button>
+    </div>
+    <button class="btn secondary small" id="closeDrawerBtn">Chiudi Tendina</button>
+  </aside>
+
+  <div class="modal-backdrop" id="profileModalBackdrop">
+    <div class="modal-card">
+      <div class="card-top-flex">
+        <div class="card-title">Profilo & Dati Fisici</div>
+        <button class="icon-btn" id="closeProfileModalBtn">✕</button>
+      </div>
+      <div class="muted">Inserisci i tuoi dati antropometrici e circonferenze per monitorare il percorso.</div>
+
+      <label for="profName">Nome o soprannome</label>
+      <input type="text" id="profName" placeholder="Es. Michele" />
+
+      <div class="three-col">
+        <div>
+          <label for="profWeight">Peso (kg)</label>
+          <input type="number" id="profWeight" step="0.1" placeholder="76.5" />
+        </div>
+        <div>
+          <label for="profHeight">Altezza (cm)</label>
+          <input type="number" id="profHeight" step="1" placeholder="178" />
+        </div>
+        <div>
+          <label for="profAge">Età</label>
+          <input type="number" id="profAge" step="1" placeholder="29" />
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <label for="profSex">Sesso</label>
+          <select id="profSex">
+            <option value="Uomo">Uomo</option>
+            <option value="Donna">Donna</option>
+          </select>
+        </div>
+        <div>
+          <label for="profActivity">Attività quotidiana</label>
+          <select id="profActivity">
+            <option value="Moderata">Moderata (3-4 allenamenti)</option>
+            <option value="Attiva">Alta (allenamenti + passi)</option>
+            <option value="Sedentaria">Leggera / lavoro sedentario</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card-title" style="font-size:0.98rem; margin-top:14px;">Circonferenze (cm)</div>
+      <div class="three-col">
+        <div>
+          <label for="circWaist">Vita</label>
+          <input type="number" id="circWaist" step="0.5" placeholder="80" />
+        </div>
+        <div>
+          <label for="circHips">Fianchi / Glutei</label>
+          <input type="number" id="circHips" step="0.5" placeholder="98" />
+        </div>
+        <div>
+          <label for="circChest">Petto</label>
+          <input type="number" id="circChest" step="0.5" placeholder="102" />
+        </div>
+      </div>
+      <div class="two-col">
+        <div>
+          <label for="circArm">Braccio</label>
+          <input type="number" id="circArm" step="0.5" placeholder="37" />
+        </div>
+        <div>
+          <label for="circThigh">Coscia</label>
+          <input type="number" id="circThigh" step="0.5" placeholder="59" />
+        </div>
+      </div>
+
+      <div class="ai-box" id="profileMetricsSummary">Compila peso e altezza per vedere BMI e stima indicativa.</div>
+
+      <div class="chart-box">
+        <div class="list-top" style="font-size:0.9rem;">
+          <span>Andamento Peso (Profilo & Check)</span>
+          <span class="muted" id="modalWeightDelta">-</span>
+        </div>
+        <div id="modalWeightChart"></div>
+      </div>
+
+      <div class="row">
+        <button class="btn" id="saveProfileBtn">Salva Profilo</button>
+      </div>
+    </div>
+  </div>
+
   <header>
-    <div class="brand">
-      <span>FitAI Coach</span>
-      <span class="badge" id="phaseBadge">Massa - Upper/Lower</span>
+    <div class="header-left">
+      <button class="icon-btn" id="openDrawerBtn" aria-label="Apri tendina">☰</button>
+      <div class="brand">
+        <span>FitAI Coach</span>
+        <span class="badge" id="phaseBadge">Massa - Upper/Lower</span>
+      </div>
     </div>
     <button class="icon-btn" id="openSettingsBtn">API / Dati</button>
   </header>
@@ -87,9 +235,18 @@
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title">Calendario Allenamenti (Passato + Futuro)</div>
-        <div class="muted" id="calSelectedInfo">Seleziona un giorno per vedere lo storico o caricare la seduta programmata.</div>
+      <div class="card" id="calendarCard">
+        <div class="card-top-flex">
+          <div>
+            <div class="card-title">Calendario Allenamenti (Più Settimane)</div>
+            <div class="muted" id="calSelectedInfo">Seleziona un giorno per vedere lo storico o caricare la seduta programmata.</div>
+          </div>
+          <div class="row" style="margin-top:0;">
+            <button class="btn small secondary" id="calPrevBtn">← Prec</button>
+            <button class="btn small secondary" id="calTodayBtn">Oggi</button>
+            <button class="btn small secondary" id="calNextBtn">Succ →</button>
+          </div>
+        </div>
         <div class="cal-grid" id="calendarGrid"></div>
         <div id="calDayDetail"></div>
         <div class="row">
@@ -102,8 +259,8 @@
         <div class="card-title">Seduta del Giorno • Speediance Monster 3</div>
         <div class="muted">Upper/Lower su 4 giorni con esercizi della libreria Monster 3 e criteri basati sulle evidenze.</div>
 
-        <div class="row" style="margin-top:0;">
-          <div style="flex:1;">
+        <div class="two-col">
+          <div>
             <label for="goalPhase">Fase / Obiettivo</label>
             <select id="goalPhase">
               <option value="Massa">Massa</option>
@@ -112,7 +269,7 @@
               <option value="Ricomposizione">Ricomposizione</option>
             </select>
           </div>
-          <div style="flex:1;">
+          <div>
             <label for="splitSlot">Slot Upper / Lower</label>
             <select id="splitSlot">
               <option value="Upper A">Upper A (Spinta/Dorso)</option>
@@ -132,12 +289,12 @@
           <button class="btn small secondary" id="applyTemplateBtn">Template Giorno</button>
         </div>
 
-        <div class="ai-box" id="workoutAiBox">Libreria Monster 3 + schema Upper/Lower pronto. Imposta Groq o Gemini in Config oppure premi "Template Giorno".</div>
+        <div class="ai-box" id="workoutAiBox">Libreria Monster 3 + schema Upper/Lower pronto. Apri la tendina ☰ per Profilo e Calendario multi-settimana.</div>
       </div>
 
       <div class="card">
         <div class="card-title" id="workoutTitle">Upper A - Massa (Monster 3)</div>
-        <div class="muted" id="workoutSubtitle">Esercizi Monster 3, serie, ripetizioni, RIR e carichi.</div>
+        <div class="muted" id="workoutSubtitle">Esercizi Monster 3, serie, ripetizioni, RIR e progressione.</div>
         <div id="exerciseList"></div>
       </div>
 
@@ -145,10 +302,10 @@
         <div class="card-title">Aggiungi Esercizio Manuale</div>
         <label for="exName">Nome esercizio</label>
         <input type="text" id="exName" placeholder="Es. Barbell Bench Press" />
-        <div class="row" style="margin-top:0;">
-          <div style="flex:1;"><label for="exSets">Serie</label><input type="number" id="exSets" value="4" min="1" /></div>
-          <div style="flex:1;"><label for="exReps">Ripetizioni</label><input type="text" id="exReps" value="8-10" /></div>
-          <div style="flex:1;"><label for="exWeight">Carico (kg)</label><input type="number" id="exWeight" step="0.5" value="60" /></div>
+        <div class="three-col">
+          <div><label for="exSets">Serie</label><input type="number" id="exSets" value="4" min="1" /></div>
+          <div><label for="exReps">Ripetizioni</label><input type="text" id="exReps" value="8-10" /></div>
+          <div><label for="exWeight">Carico (kg)</label><input type="number" id="exWeight" step="0.5" value="60" /></div>
         </div>
         <label for="exMode">Modalita / RIR / Recupero Monster 3</label>
         <input type="text" id="exMode" placeholder="Es. Monster 3 • RIR 1-2 • Rec. 90s" />
@@ -165,6 +322,9 @@
           <div class="stat"><strong id="totalCarbFat">0g / 0g</strong><span>Carb / Grassi</span></div>
         </div>
         <div class="ai-box" id="mealAiBox">Inserisci descrizione e premi "Stima Macro con AI".</div>
+        <div class="row" style="margin-top:0;">
+          <button class="btn small secondary" id="applyEstimatedMacroBtn">Applica Macro Stimati ai Campi</button>
+        </div>
       </div>
 
       <div class="card">
@@ -175,13 +335,13 @@
         <input type="file" id="mealPhoto" accept="image/*" />
         <img id="mealPreview" class="preview-img" alt="Anteprima pasto" />
         <div class="row"><button class="btn ai-btn small" id="estimateMealBtn">Stima Macro con AI</button></div>
-        <div class="row" style="margin-top:0;">
-          <div style="flex:1;"><label for="mealKcal">Calorie (kcal)</label><input type="number" id="mealKcal" placeholder="550" /></div>
-          <div style="flex:1;"><label for="mealPro">Proteine (g)</label><input type="number" id="mealPro" placeholder="40" /></div>
+        <div class="two-col">
+          <div><label for="mealKcal">Calorie (kcal)</label><input type="number" id="mealKcal" placeholder="550" /></div>
+          <div><label for="mealPro">Proteine (g)</label><input type="number" id="mealPro" placeholder="40" /></div>
         </div>
-        <div class="row" style="margin-top:0;">
-          <div style="flex:1;"><label for="mealCarb">Carboidrati (g)</label><input type="number" id="mealCarb" placeholder="65" /></div>
-          <div style="flex:1;"><label for="mealFat">Grassi (g)</label><input type="number" id="mealFat" placeholder="14" /></div>
+        <div class="two-col">
+          <div><label for="mealCarb">Carboidrati (g)</label><input type="number" id="mealCarb" placeholder="65" /></div>
+          <div><label for="mealFat">Grassi (g)</label><input type="number" id="mealFat" placeholder="14" /></div>
         </div>
         <div class="row"><button class="btn" id="addMealBtn">Salva Pasto</button></div>
       </div>
@@ -189,6 +349,20 @@
     </section>
 
     <section id="view-physique" class="view">
+      <div class="card">
+        <div class="card-top-flex">
+          <div>
+            <div class="card-title">Andamento Peso & Circonferenze</div>
+            <div class="muted" id="physDeltaSummary">Storico dei check salvati.</div>
+          </div>
+          <button class="btn small secondary" id="editProfileFromPhysBtn">Modifica Profilo</button>
+        </div>
+        <div class="chart-box">
+          <div id="physWeightChart"></div>
+        </div>
+        <div class="circ-grid" id="physCircSummary"></div>
+      </div>
+
       <div class="card">
         <div class="card-title">Check Fisico & Peso</div>
         <div class="ai-box" id="physiqueAiBox">Inserisci peso o note e premi "Analizza Check con AI".</div>
@@ -219,7 +393,7 @@
         <label for="groqKeyInput">Groq API Key (gsk_...)</label>
         <input type="password" id="groqKeyInput" placeholder="Incolla qui la chiave Groq" />
         <label for="groqModelInput">Modello Groq</label>
-        <input type="text" id="groqModelInput" value="llama-3.3-70b-versatile" />
+        <input type="text" id="groqModelInput" value="openai/gpt-oss-20b" />
 
         <label for="geminiKeyInput">Google AI Studio API Key (opzionale)</label>
         <input type="password" id="geminiKeyInput" placeholder="Incolla qui la chiave Gemini" />
@@ -228,9 +402,15 @@
 
         <div class="row"><button class="btn" id="saveApiBtn">Salva Impostazioni AI</button></div>
       </div>
+
       <div class="card">
-        <div class="card-title">Ripristino Dati</div>
-        <div class="row"><button class="btn secondary" id="resetDemoBtn">Ripristina Dati Esempio</button></div>
+        <div class="card-title">Backup & Ripristino Dati</div>
+        <div class="muted">Esporta un file JSON con schede, calendario, profilo, pasti e check, oppure ripristina i dati.</div>
+        <div class="row">
+          <button class="btn small secondary" id="exportBackupBtn">Esporta Backup JSON</button>
+          <button class="btn small secondary" id="importBackupBtn">Importa Backup JSON</button>
+          <button class="btn small secondary" id="resetDemoBtn">Ripristina Dati Esempio</button>
+        </div>
       </div>
     </section>
   </main>
@@ -243,9 +423,10 @@
   </nav>
 
   <input type="file" id="exPhotoPicker" accept="image/*" style="display:none;" />
+  <input type="file" id="backupFilePicker" accept="application/json" style="display:none;" />
 
   <script>
-    const STORAGE_KEY = "fitai_coach_m3_groq_v1";
+    const STORAGE_KEY = "fitai_coach_m3_chart_v1";
     let pickingPhotoForExId = null;
     let attachedImages = { meal: null, phys: null };
     let remainingSec = 90;
@@ -386,9 +567,23 @@
     const initSlot = getDefaultSlotForIso(todayIso);
 
     const defaultData = {
+      profile: {
+        name: "Atleta",
+        weight: 76.5,
+        height: 178,
+        age: 29,
+        sex: "Uomo",
+        activity: "Moderata",
+        waist: 80,
+        hips: 98,
+        chest: 102,
+        arm: 37,
+        thigh: 59
+      },
+      calOffsetDays: -4,
       aiProvider: "groq",
       groqKey: "",
-      groqModel: "llama-3.3-70b-versatile",
+      groqModel: "openai/gpt-oss-20b",
       apiKey: "",
       model: "gemini-3.8-flash",
       goalPhase: "Massa",
@@ -415,7 +610,10 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return cloneObj(defaultData);
-        return Object.assign(cloneObj(defaultData), JSON.parse(raw));
+        const parsed = JSON.parse(raw);
+        return Object.assign(cloneObj(defaultData), parsed, {
+          profile: Object.assign(cloneObj(defaultData.profile), parsed.profile || {})
+        });
       } catch (e) {
         return cloneObj(defaultData);
       }
@@ -434,6 +632,106 @@
       if (target) target.classList.add("active");
       const btn = document.querySelector('.nav-btn[data-tab="' + tabName + '"]');
       if (btn) btn.classList.add("active");
+    }
+
+    function openDrawer() {
+      document.getElementById("sideDrawer").classList.add("open");
+      document.getElementById("drawerBackdrop").classList.add("open");
+    }
+
+    function closeDrawer() {
+      document.getElementById("sideDrawer").classList.remove("open");
+      document.getElementById("drawerBackdrop").classList.remove("open");
+    }
+
+    function openProfileModal() {
+      closeDrawer();
+      fillProfileForm();
+      updateProfileSummary();
+      renderWeightChart("modalWeightChart", "modalWeightDelta");
+      document.getElementById("profileModalBackdrop").classList.add("open");
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profileModalBackdrop").classList.remove("open");
+    }
+
+    function fillProfileForm() {
+      const p = state.profile || defaultData.profile;
+      document.getElementById("profName").value = p.name || "";
+      document.getElementById("profWeight").value = p.weight || "";
+      document.getElementById("profHeight").value = p.height || "";
+      document.getElementById("profAge").value = p.age || "";
+      document.getElementById("profSex").value = p.sex || "Uomo";
+      document.getElementById("profActivity").value = p.activity || "Moderata";
+      document.getElementById("circWaist").value = p.waist || "";
+      document.getElementById("circHips").value = p.hips || "";
+      document.getElementById("circChest").value = p.chest || "";
+      document.getElementById("circArm").value = p.arm || "";
+      document.getElementById("circThigh").value = p.thigh || "";
+    }
+
+    function updateProfileSummary() {
+      const w = parseFloat(document.getElementById("profWeight").value) || 0;
+      const h = parseFloat(document.getElementById("profHeight").value) || 0;
+      const age = parseInt(document.getElementById("profAge").value, 10) || 28;
+      const sex = document.getElementById("profSex").value || "Uomo";
+      const act = document.getElementById("profActivity").value || "Moderata";
+      const phase = state.goalPhase || "Massa";
+
+      let bmiText = "BMI: n/d";
+      if (w > 0 && h > 0) {
+        const hm = h / 100;
+        const bmi = (w / (hm * hm)).toFixed(1);
+        bmiText = "BMI: " + bmi;
+      }
+
+      let kcalEst = "n/d";
+      if (w > 0 && h > 0) {
+        const baseBmr = (sex === "Donna")
+          ? (10 * w + 6.25 * h - 5 * age - 161)
+          : (10 * w + 6.25 * h - 5 * age + 5);
+        const multAct = act === "Attiva" ? 1.65 : (act === "Sedentaria" ? 1.35 : 1.5);
+        const multPhase = phase === "Massa" ? 1.12 : (phase === "Definizione" ? 0.82 : 1.0);
+        kcalEst = Math.round(baseBmr * multAct * multPhase) + " kcal";
+      }
+
+      const proEst = w > 0 ? Math.round(w * 1.8) + "g" : "n/d";
+      document.getElementById("profileMetricsSummary").textContent =
+        bmiText + " • Stima indicativa (" + phase + "): ~" + kcalEst + " • Proteine: ~" + proEst;
+    }
+
+    function saveProfile() {
+      state.profile = {
+        name: document.getElementById("profName").value.trim() || "Atleta",
+        weight: parseFloat(document.getElementById("profWeight").value) || 0,
+        height: parseFloat(document.getElementById("profHeight").value) || 0,
+        age: parseInt(document.getElementById("profAge").value, 10) || 0,
+        sex: document.getElementById("profSex").value || "Uomo",
+        activity: document.getElementById("profActivity").value || "Moderata",
+        waist: parseFloat(document.getElementById("circWaist").value) || 0,
+        hips: parseFloat(document.getElementById("circHips").value) || 0,
+        chest: parseFloat(document.getElementById("circChest").value) || 0,
+        arm: parseFloat(document.getElementById("circArm").value) || 0,
+        thigh: parseFloat(document.getElementById("circThigh").value) || 0
+      };
+      if (state.profile.weight > 0) {
+        const today = new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit" });
+        const circNote = [
+          state.profile.waist ? "Vita " + state.profile.waist + "cm" : "",
+          state.profile.chest ? "Petto " + state.profile.chest + "cm" : "",
+          state.profile.arm ? "Braccio " + state.profile.arm + "cm" : ""
+        ].filter(Boolean).join(" • ");
+        state.physique.unshift({
+          id: Date.now(),
+          date: today,
+          weight: state.profile.weight,
+          note: circNote || "Aggiornamento profilo"
+        });
+      }
+      saveState();
+      renderAll();
+      closeProfileModal();
     }
 
     function buildExercisesForSlot(slot, phase) {
@@ -474,11 +772,19 @@
       document.getElementById("workoutAiBox").textContent = 'Aggiornata scheda "' + slot + '" (' + phase + ') con esercizi Speediance Monster 3.';
     }
 
+    function getProgressionSuggestion(ex) {
+      if (!ex || ex.weight <= 0) return "Mantieni tecnica controllata e tempo sotto tensione";
+      return "Obiettivo: top range rip (" + ex.reps + ") @ RIR 1-2, poi +2.5 kg";
+    }
+
     function renderCalendar() {
       const grid = document.getElementById("calendarGrid");
       grid.innerHTML = "";
       const base = new Date();
-      for (let offset = -4; offset <= 9; offset++) {
+      const startOffset = Number(state.calOffsetDays);
+      const validOffset = Number.isFinite(startOffset) ? startOffset : -4;
+      for (let i = 0; i < 14; i++) {
+        const offset = validOffset + i;
         const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + offset);
         const iso = toIsoDate(d);
         const slot = getDefaultSlotForIso(iso);
@@ -547,7 +853,102 @@
       applyPhaseOrSlotTemplate();
     }
 
+    function renderProfileHeader() {
+      const p = state.profile || defaultData.profile;
+      const initial = (p.name && p.name.trim()) ? p.name.trim().charAt(0).toUpperCase() : "👤";
+      document.getElementById("drawerAvatar").textContent = initial;
+      document.getElementById("drawerProfileName").textContent = p.name || "Profilo Atleta";
+      const metaParts = [];
+      if (p.weight) metaParts.push(p.weight + " kg");
+      if (p.height) metaParts.push(p.height + " cm");
+      if (p.waist) metaParts.push("Vita " + p.waist + "cm");
+      document.getElementById("drawerProfileMeta").textContent = metaParts.length > 0
+        ? metaParts.join(" • ")
+        : "Tocca per inserire dati e misure";
+    }
+
+    function renderWeightChart(containerId, deltaId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const series = (state.physique || []).slice().reverse().filter(function(item) {
+        return typeof item.weight === "number" && !Number.isNaN(item.weight) && item.weight > 0;
+      });
+      if (series.length === 0) {
+        container.innerHTML = '<div class="muted">Nessun peso registrato per il grafico.</div>';
+        if (deltaId) document.getElementById(deltaId).textContent = "-";
+        return;
+      }
+
+      const weights = series.map(function(s) { return s.weight; });
+      const firstW = weights[0];
+      const lastW = weights[weights.length - 1];
+      const diff = +(lastW - firstW).toFixed(1);
+      const sign = diff > 0 ? "+" : "";
+      if (deltaId) {
+        document.getElementById(deltaId).textContent = series.length > 1
+          ? (sign + diff + " kg (" + firstW + " → " + lastW + " kg)")
+          : (lastW + " kg");
+      }
+
+      if (series.length === 1) {
+        container.innerHTML =
+          '<svg width="100%" height="110" viewBox="0 0 320 110">' +
+          '<line x1="20" y1="55" x2="300" y2="55" stroke="#2c3e47" stroke-dasharray="4 4"/>' +
+          '<circle cx="160" cy="55" r="6" fill="#14b8a6"/>' +
+          '<text x="160" y="34" text-anchor="middle" fill="#5eead4" font-size="12" font-weight="700">' + lastW + ' kg (' + escapeHtml(series[0].date || "") + ')</text>' +
+          '</svg>';
+        return;
+      }
+
+      let minW = Math.min.apply(null, weights);
+      let maxW = Math.max.apply(null, weights);
+      if (minW === maxW) { minW -= 1; maxW += 1; }
+
+      const wBox = 320, hBox = 120, padX = 28, padY = 22;
+      const innerW = wBox - padX * 2;
+      const innerH = hBox - padY * 2;
+
+      const pts = series.map(function(pt, idx) {
+        const x = padX + (idx / (series.length - 1)) * innerW;
+        const y = padY + (1 - (pt.weight - minW) / (maxW - minW)) * innerH;
+        return { x: +x.toFixed(1), y: +y.toFixed(1), weight: pt.weight, date: pt.date || "" };
+      });
+
+      const poly = pts.map(function(p) { return p.x + "," + p.y; }).join(" ");
+      const dots = pts.map(function(p) {
+        return '<circle cx="' + p.x + '" cy="' + p.y + '" r="4.5" fill="#14b8a6" stroke="#0f171a" stroke-width="1.5"/>';
+      }).join("");
+
+      container.innerHTML =
+        '<svg width="100%" height="120" viewBox="0 0 320 120">' +
+        '<line x1="' + padX + '" y1="' + (hBox - padY) + '" x2="' + (wBox - padX) + '" y2="' + (hBox - padY) + '" stroke="#2c3e47"/>' +
+        '<polyline fill="none" stroke="#5eead4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="' + poly + '"/>' +
+        dots +
+        '<text x="' + padX + '" y="13" fill="#94a3b8" font-size="10">Max ' + Math.max.apply(null, weights) + ' kg</text>' +
+        '<text x="' + (wBox - padX) + '" y="13" text-anchor="end" fill="#5eead4" font-size="10" font-weight="700">Attuale ' + lastW + ' kg</text>' +
+        '<text x="' + padX + '" y="114" fill="#94a3b8" font-size="10">' + escapeHtml(pts[0].date) + '</text>' +
+        '<text x="' + (wBox - padX) + '" y="114" text-anchor="end" fill="#94a3b8" font-size="10">' + escapeHtml(pts[pts.length - 1].date) + '</text>' +
+        '</svg>';
+    }
+
+    function renderCircumferencesSummary() {
+      const box = document.getElementById("physCircSummary");
+      if (!box) return;
+      const p = state.profile || defaultData.profile;
+      const items = [
+        { label: "Vita", val: p.waist },
+        { label: "Fianchi/Glutei", val: p.hips },
+        { label: "Petto", val: p.chest },
+        { label: "Braccio", val: p.arm },
+        { label: "Coscia", val: p.thigh }
+      ];
+      box.innerHTML = items.map(function(it) {
+        return '<div class="circ-chip"><span>' + it.label + '</span><strong>' + (it.val ? it.val + " cm" : "-") + '</strong></div>';
+      }).join("");
+    }
+
     function renderAll() {
+      renderProfileHeader();
       document.getElementById("goalPhase").value = state.goalPhase || "Massa";
       document.getElementById("splitSlot").value = state.splitSlot || "Upper A";
       document.getElementById("workoutNotes").value = state.workoutNotes || "";
@@ -557,10 +958,12 @@
       renderCalendar();
       renderExercises();
       renderMeals();
+      renderWeightChart("physWeightChart", "physDeltaSummary");
+      renderCircumferencesSummary();
       renderPhysique();
       document.getElementById("aiProviderSelect").value = state.aiProvider || "groq";
       document.getElementById("groqKeyInput").value = state.groqKey || "";
-      document.getElementById("groqModelInput").value = state.groqModel || "llama-3.3-70b-versatile";
+      document.getElementById("groqModelInput").value = state.groqModel || "openai/gpt-oss-20b";
       document.getElementById("geminiKeyInput").value = state.apiKey || "";
       document.getElementById("geminiModelInput").value = state.model || "gemini-3.8-flash";
     }
@@ -580,6 +983,7 @@
               '<div class="muted"><strong>' + ex.sets + ' serie</strong> x ' + escapeHtml(ex.reps) + ' rip</div>' +
               '<div class="muted" style="margin-top:2px;">Ultimo log: ' + escapeHtml(ex.lastDone || "-") + '</div>' +
               '<span class="pill-tag">' + escapeHtml(ex.mode || "Speediance Monster 3") + '</span>' +
+              '<span class="prog-tip">' + escapeHtml(getProgressionSuggestion(ex)) + '</span>' +
             '</div>' +
           '</div>' +
           '<div class="row">' +
@@ -696,6 +1100,22 @@
       }
     }
 
+    function applyEstimatedMacroToInputs() {
+      const txt = document.getElementById("mealAiBox").textContent || "";
+      const kcalMatch = txt.match(/(\d{2,4})\s*kcal/i);
+      const proMatch = txt.match(/proteine[^0-9]*(\d{1,3})\s*g/i);
+      const carbMatch = txt.match(/carboidrati[^0-9]*(\d{1,3})\s*g/i);
+      const fatMatch = txt.match(/grassi[^0-9]*(\d{1,3})\s*g/i);
+      let applied = false;
+      if (kcalMatch) { document.getElementById("mealKcal").value = kcalMatch[1]; applied = true; }
+      if (proMatch) { document.getElementById("mealPro").value = proMatch[1]; applied = true; }
+      if (carbMatch) { document.getElementById("mealCarb").value = carbMatch[1]; applied = true; }
+      if (fatMatch) { document.getElementById("mealFat").value = fatMatch[1]; applied = true; }
+      if (!applied) {
+        alert("Non ho trovato valori numerici chiari nella stima AI: puoi inserirli manualmente nei campi qui sotto.");
+      }
+    }
+
     function addMeal() {
       const desc = document.getElementById("mealDesc").value.trim();
       const kcal = parseInt(document.getElementById("mealKcal").value, 10) || 0;
@@ -739,8 +1159,9 @@
       if (!weight) return;
       const today = new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit" });
       state.physique.unshift({ id: Date.now(), date: today, weight: weight, note: note || "Check" });
+      state.profile.weight = weight;
       saveState();
-      renderPhysique();
+      renderAll();
       document.getElementById("physWeight").value = "";
       document.getElementById("physNote").value = "";
       document.getElementById("physPhoto").value = "";
@@ -780,7 +1201,7 @@
     async function callGroq(promptText) {
       const groqKey = (state.groqKey || "").trim();
       if (!groqKey) throw new Error('Inserisci la chiave Groq API in "API / Dati".');
-      const model = (state.groqModel || "llama-3.3-70b-versatile").trim();
+      const model = (state.groqModel || "openai/gpt-oss-20b").trim();
       const url = "https://api.groq.com/openai/v1/chat/completions";
       const maxRetries = 2;
       for (let attempt = 0; attempt <= maxRetries; attempt++) {
@@ -907,20 +1328,32 @@
       if (!desc && !attachedImages.meal) { box.textContent = "Inserisci descrizione del pasto."; return; }
       box.textContent = "Stima macro in corso...";
       try {
-        const prompt = "Stima KCAL, PROTEINE (g), CARBOIDRATI (g), GRASSI (g) per il pasto " + (desc ? '"' + desc + '" ' : "") + "in fase " + (state.goalPhase || "Massa") + ".";
+        const prompt = "Stima KCAL, PROTEINE (g), CARBOIDRATI (g), GRASSI (g) per il pasto " + (desc ? '"' + desc + '" ' : "") + "in fase " + (state.goalPhase || "Massa") + ". Indica chiaramente i numeri per Kcal, Proteine, Carboidrati e Grassi.";
         box.textContent = await callActiveAI(prompt, attachedImages.meal);
       } catch (err) { box.textContent = "Errore: " + err.message; }
     }
 
     async function analyzePhysiqueWithAI() {
       const box = document.getElementById("physiqueAiBox");
-      const weight = document.getElementById("physWeight").value.trim();
+      const weight = document.getElementById("physWeight").value.trim() || state.profile.weight;
       const note = document.getElementById("physNote").value.trim();
       box.textContent = "Analisi check in corso...";
       try {
         const prompt = "Analizza il check fisico in fase " + (state.goalPhase || "Massa") + ". Peso: " + (weight || "n/d") + " kg. Note: " + (note || "nessuna") + ".";
         box.textContent = await callActiveAI(prompt, attachedImages.phys);
       } catch (err) { box.textContent = "Errore: " + err.message; }
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "fitai-coach-backup-" + todayIso + ".json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     }
 
     function updateTimerDisplay() {
@@ -952,6 +1385,49 @@
         .replace(/"/g, "&quot;");
     }
 
+    document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+    document.getElementById("openProfileModalBtn").addEventListener("click", openProfileModal);
+    document.getElementById("editProfileFromPhysBtn").addEventListener("click", openProfileModal);
+    document.getElementById("closeProfileModalBtn").addEventListener("click", closeProfileModal);
+    document.getElementById("saveProfileBtn").addEventListener("click", saveProfile);
+    ["profWeight", "profHeight", "profAge", "profSex", "profActivity"].forEach(function(id) {
+      document.getElementById(id).addEventListener("input", updateProfileSummary);
+      document.getElementById(id).addEventListener("change", updateProfileSummary);
+    });
+
+    document.getElementById("drawerCalBtn").addEventListener("click", function() {
+      closeDrawer();
+      switchTab("workout");
+      const card = document.getElementById("calendarCard");
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.querySelectorAll("[data-nav-drawer]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        closeDrawer();
+        switchTab(this.getAttribute("data-nav-drawer"));
+      });
+    });
+
+    document.getElementById("calPrevBtn").addEventListener("click", function() {
+      state.calOffsetDays = (Number(state.calOffsetDays) || -4) - 7;
+      saveState();
+      renderCalendar();
+    });
+    document.getElementById("calNextBtn").addEventListener("click", function() {
+      state.calOffsetDays = (Number(state.calOffsetDays) || -4) + 7;
+      saveState();
+      renderCalendar();
+    });
+    document.getElementById("calTodayBtn").addEventListener("click", function() {
+      state.calOffsetDays = -4;
+      state.selectedDate = todayIso;
+      saveState();
+      renderCalendar();
+    });
+
     document.getElementById("openSettingsBtn").addEventListener("click", function() { switchTab("settings"); });
     document.querySelectorAll(".nav-btn").forEach(function(btn) {
       btn.addEventListener("click", function() { switchTab(this.getAttribute("data-tab")); });
@@ -970,6 +1446,7 @@
     document.getElementById("completeDayBtn").addEventListener("click", completeSelectedDay);
     document.getElementById("loadDayPlanBtn").addEventListener("click", loadPlanForSelectedDay);
     document.getElementById("addExerciseBtn").addEventListener("click", addExercise);
+    document.getElementById("applyEstimatedMacroBtn").addEventListener("click", applyEstimatedMacroToInputs);
     document.getElementById("addMealBtn").addEventListener("click", addMeal);
     document.getElementById("estimateMealBtn").addEventListener("click", estimateMealWithAI);
     document.getElementById("addPhysiqueBtn").addEventListener("click", addPhysiqueLog);
@@ -977,11 +1454,37 @@
     document.getElementById("saveApiBtn").addEventListener("click", function() {
       state.aiProvider = document.getElementById("aiProviderSelect").value || "groq";
       state.groqKey = document.getElementById("groqKeyInput").value.trim();
-      state.groqModel = (document.getElementById("groqModelInput").value.trim() || "llama-3.3-70b-versatile");
+      state.groqModel = (document.getElementById("groqModelInput").value.trim() || "openai/gpt-oss-20b");
       state.apiKey = document.getElementById("geminiKeyInput").value.trim();
       state.model = (document.getElementById("geminiModelInput").value.trim() || "gemini-3.8-flash");
       saveState();
       alert("Impostazioni AI salvate.");
+    });
+    document.getElementById("exportBackupBtn").addEventListener("click", exportBackupJson);
+    document.getElementById("importBackupBtn").addEventListener("click", function() {
+      const picker = document.getElementById("backupFilePicker");
+      picker.value = "";
+      picker.click();
+    });
+    document.getElementById("backupFilePicker").addEventListener("change", function() {
+      const file = this.files && this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (!imported || typeof imported !== "object") throw new Error("File non valido.");
+          state = Object.assign(cloneObj(defaultData), imported, {
+            profile: Object.assign(cloneObj(defaultData.profile), imported.profile || {})
+          });
+          saveState();
+          renderAll();
+          alert("Backup importato con successo.");
+        } catch (err) {
+          alert("Errore nell'importazione: " + err.message);
+        }
+      };
+      reader.readAsText(file);
     });
     document.getElementById("resetDemoBtn").addEventListener("click", function() {
       state = cloneObj(defaultData);
