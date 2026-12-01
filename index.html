@@ -263,21 +263,58 @@
     }
 
     function makeExerciseIllustration(label, tag) {
-      const safeLabel = String(label || "Monster 3").replace(/[<>&"]/g, "").slice(0, 18);
-      const safeTag = String(tag || "Monster 3").replace(/[<>&"]/g, "").slice(0, 14);
-      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="190" viewBox="0 0 240 190">' +
+      const name = String(label || "Esercizio Monster 3");
+      const low = name.toLowerCase();
+      const safeLabel = name.replace(/[<>&"]/g, "").slice(0, 22);
+      const safeTag = String(tag || "Monster 3").replace(/[<>&"]/g, "").slice(0, 16);
+
+      let pose = "";
+      if (/bench|chest press|push/.test(low) && !/tricep|shoulder|pallof/.test(low)) {
+        pose =
+          '<rect x="64" y="114" width="112" height="10" rx="5" fill="#334155"/>' +
+          '<circle cx="82" cy="105" r="10" fill="#5eead4"/>' +
+          '<path d="M92 108 L142 108 L160 120 M114 108 L114 78 M132 108 L132 78" stroke="#f1f5f9" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<line x1="88" y1="76" x2="152" y2="76" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>';
+      } else if (/squat|lunge/.test(low)) {
+        pose =
+          '<circle cx="120" cy="68" r="11" fill="#5eead4"/>' +
+          '<path d="M120 79 L114 110 L86 124 L92 152 M114 110 L144 126 L140 152 M116 88 L94 94 M116 88 L138 94" stroke="#f1f5f9" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<line x1="82" y1="86" x2="152" y2="86" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>';
+      } else if (/deadlift|kickback|curl.*leg|glute/.test(low)) {
+        pose =
+          '<circle cx="144" cy="78" r="10" fill="#5eead4"/>' +
+          '<path d="M140 86 L108 106 L116 150 M108 106 L86 132 L82 152 M126 95 L122 132" stroke="#f1f5f9" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<line x1="92" y1="136" x2="146" y2="136" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>';
+      } else if (/row|pulldown|lat/.test(low)) {
+        pose =
+          '<circle cx="122" cy="66" r="10" fill="#5eead4"/>' +
+          '<path d="M120 76 L106 112 L114 152 M106 112 L134 128 L136 152 M114 86 L148 96" stroke="#f1f5f9" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<line x1="148" y1="96" x2="184" y2="96" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>';
+      } else if (/shoulder press|lateral raise|raise/.test(low)) {
+        pose =
+          '<circle cx="120" cy="68" r="10" fill="#5eead4"/>' +
+          '<path d="M120 78 L120 118 L104 152 M120 118 L136 152 M120 86 L74 74 M120 86 L166 74" stroke="#f1f5f9" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<circle cx="72" cy="73" r="5" fill="#f59e0b"/>' +
+          '<circle cx="168" cy="73" r="5" fill="#f59e0b"/>';
+      } else {
+        pose =
+          '<circle cx="120" cy="64" r="10" fill="#5eead4"/>' +
+          '<path d="M120 74 L120 116 L102 152 M120 116 L138 152 M120 84 L148 102" stroke="#f1f5f9" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<line x1="148" y1="102" x2="178" y2="112" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>';
+      }
+
+      const svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="190" viewBox="0 0 240 190">' +
         '<rect width="240" height="190" rx="18" fill="#132026"/>' +
         '<rect x="12" y="12" width="216" height="166" rx="14" fill="#1b2c34" stroke="#2f4752" stroke-width="2"/>' +
-        '<circle cx="120" cy="64" r="14" fill="#5eead4"/>' +
-        '<path d="M120 80 L120 122 M120 92 L82 106 M120 92 L158 106 M120 122 L95 154 M120 122 L145 154" stroke="#f1f5f9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<line x1="68" y1="106" x2="172" y2="106" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>' +
-        '<text x="120" y="170" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="12" font-weight="700">' + safeTag + '</text>' +
-        '<text x="120" y="34" text-anchor="middle" fill="#5eead4" font-family="sans-serif" font-size="11" font-weight="700">' + safeLabel + '</text>' +
+        pose +
+        '<text x="120" y="172" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="11" font-weight="700">' + safeTag + '</text>' +
+        '<text x="120" y="33" text-anchor="middle" fill="#5eead4" font-family="sans-serif" font-size="11" font-weight="700">' + safeLabel + '</text>' +
         '</svg>';
+
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
-    // Esercizi reali della libreria Speediance Gym Monster 3 selezionati per efficacia (Upper/Lower, ~2x/sett., RIR 1-2)
     const monster3UpperLower = {
       "Upper A": {
         title: "Upper A (Petto / Dorso / Spalle) - Monster 3",
@@ -537,6 +574,27 @@
       });
     }
 
+    function reinderizzaImmagineEsercizio(nomeOId, nuovaImgSrc) {
+      const ex = state.exercises.find(function(item) {
+        return item.id === nomeOId || String(item.name).toLowerCase() === String(nomeOId).toLowerCase();
+      });
+      if (!ex) return false;
+      ex.image = nuovaImgSrc || makeExerciseIllustration(ex.name, (state.goalPhase || "Massa") + " - " + (state.splitSlot || "M3"));
+      saveState();
+      renderExercises();
+      return true;
+    }
+
+    function reinderizzaTutteImmagini() {
+      state.exercises = state.exercises.map(function(ex) {
+        return Object.assign({}, ex, {
+          image: makeExerciseIllustration(ex.name, (state.goalPhase || "Massa") + " - " + (state.splitSlot || "M3"))
+        });
+      });
+      saveState();
+      renderExercises();
+    }
+
     document.getElementById("calendarGrid").addEventListener("click", function(e) {
       const cell = e.target.closest(".cal-cell[data-date]");
       if (!cell) return;
@@ -711,17 +769,26 @@
         inputParts.push({ type: "image", inline_data: { mime_type: imageObj.mimeType, data: imageObj.data } });
       }
       inputParts.push({ type: "text", text: promptText });
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ model: model, input: inputParts })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error((data && data.error && data.error.message) || ("Errore HTTP " + res.status));
-      const outputs = Array.isArray(data && data.outputs) ? data.outputs : [];
-      const text = outputs.map(function(item) { return (item && (item.text || item.content)) || ""; }).join("").trim();
-      if (!text) throw new Error("Risposta vuota da Gemini.");
-      return text;
+
+      const maxRetries = 2;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ model: model, input: inputParts })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          const outputs = Array.isArray(data && data.outputs) ? data.outputs : [];
+          const text = outputs.map(function(item) { return (item && (item.text || item.content)) || ""; }).join("").trim();
+          if (!text) throw new Error("Risposta vuota da Gemini.");
+          return text;
+        }
+        const msg = (data && data.error && data.error.message) || ("Errore HTTP " + res.status);
+        const isOverload = res.status === 503 || /high demand|overloaded|unavailable/i.test(msg);
+        if (!isOverload || attempt === maxRetries) throw new Error(msg);
+        await new Promise(function(resolve) { setTimeout(resolve, 1200 * (attempt + 1)); });
+      }
     }
 
     async function generateCustomWorkoutWithAI() {
@@ -737,7 +804,8 @@
       try {
         const prompt = 'Crea la seduta giornaliera "' + slot + '" di un programma Upper/Lower su 4 giorni usando esercizi reali della libreria Speediance Gym Monster 3 in fase "' + phase + '", seguendo le evidenze scientifiche (frequenza ~2x/sett., volume settimanale bilanciato, RIR 1-2, progressione). Note/accessori: ' + (notes || "nessuna") + '. Rispondi SOLO con JSON valido senza markdown: {"title":"...","subtitle":"...","restSec":90,"summary":"...","exercises":[{"name":"...","sets":4,"reps":"8-10","weight":50,"mode":"..."}]}';
         const raw = await callGemini(prompt, null);
-        const cleaned = raw.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```$/i, "").trim();
+        const match = raw.match(/\{[\s\S]*\}/);
+        const cleaned = match ? match[0] : raw.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```$/i, "").trim();
         const parsed = JSON.parse(cleaned);
         if (!Array.isArray(parsed.exercises) || parsed.exercises.length === 0) throw new Error("Nessun esercizio ricevuto.");
         state.workoutTitle = parsed.title || (slot + " (" + phase + ") - Monster 3");
@@ -745,7 +813,7 @@
         state.exercises = parsed.exercises.map(function(item, idx) {
           const exName = String(item.name || ("Esercizio " + (idx + 1)));
           return {
-            id: Date.now() + idx,
+            id: Date.now() + idx + Math.floor(Math.random() * 99),
             name: exName,
             sets: parseInt(item.sets, 10) || 3,
             reps: String(item.reps || "8-12"),
@@ -760,7 +828,18 @@
         renderAll();
         box.textContent = parsed.summary || ('Seduta "' + slot + '" (' + phase + ') caricata.');
       } catch (err) {
-        box.textContent = "Errore: " + err.message;
+        if (/high demand|overloaded|unavailable|503/i.test(err.message)) {
+          const built = buildExercisesForSlot(slot, phase);
+          state.workoutTitle = built.title;
+          state.workoutSubtitle = built.subtitle;
+          state.exercises = built.exercises;
+          resetTimer(built.restSec || 90);
+          saveState();
+          renderAll();
+          box.textContent = "Server AI in sovraccarico: caricata in automatico la scheda locale " + slot + " (" + phase + ") per Speediance Monster 3.";
+        } else {
+          box.textContent = "Errore: " + err.message;
+        }
       }
     }
 
