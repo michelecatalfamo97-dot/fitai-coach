@@ -64,16 +64,15 @@
     .cal-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--border); }
     .cal-cell.done .cal-dot { background: var(--done); }
     .cal-cell.future .cal-dot { background: var(--warn); }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 6px; z-index: 20; }
-    .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.74rem; padding: 5px 2px; cursor: pointer; border-radius: 10px; }
-    .nav-btn.active { color: #5eead4; background: rgba(20,184,166,0.12); font-weight: 700; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 6px; z-index: 20; }
+    .nav-btn { background: none; border: none; color: var(--muted); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; padding: 7px 2px; cursor: pointer; border-radius: 10px; }
+    .nav-btn.active { color: #5eead4; background: rgba(20,184,166,0.12); }
     .preview-img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 12px; margin-top: 10px; border: 1px solid var(--border); display: none; }
     .chart-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-top: 12px; }
     .circ-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
     .circ-chip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; }
     .circ-chip strong { color: #5eead4; }
 
-    /* Tendina laterale */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 40; display: none; }
     .drawer-backdrop.open { display: block; }
     .drawer { position: fixed; top: 0; left: -300px; width: 288px; max-width: 82vw; height: 100%; background: var(--surface); border-right: 1px solid var(--border); z-index: 50; padding: 18px 14px; transition: left 0.22s ease; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
@@ -82,7 +81,6 @@
     .avatar-circle { width: 46px; height: 46px; border-radius: 999px; background: rgba(20,184,166,0.18); border: 1px solid var(--primary); color: #5eead4; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 800; flex-shrink: 0; }
     .drawer-item { width: 100%; text-align: left; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 11px 12px; font-size: 0.9rem; font-weight: 600; cursor: pointer; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
 
-    /* Finestra modale profilo */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 60; display: none; align-items: center; justify-content: center; padding: 14px; }
     .modal-backdrop.open { display: flex; }
     .modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto; }
@@ -109,7 +107,7 @@
         <span class="muted">→</span>
       </button>
       <button class="drawer-item" data-nav-drawer="meals">
-        <span>🥗 Diario Pasti & Macro</span>
+        <span>🥗 Diario Pasti & Ricette</span>
         <span class="muted">→</span>
       </button>
       <button class="drawer-item" data-nav-drawer="physique">
@@ -321,20 +319,20 @@
           <div class="stat"><strong id="totalPro">0g</strong><span>Proteine</span></div>
           <div class="stat"><strong id="totalCarbFat">0g / 0g</strong><span>Carb / Grassi</span></div>
         </div>
-        <div class="ai-box" id="mealAiBox">Inserisci descrizione e premi "Stima Macro con AI".</div>
+        <div class="ai-box" id="mealAiBox">Carica una foto o inserisci descrizione e premi "Stima Macro con AI".</div>
         <div class="row" style="margin-top:0;">
           <button class="btn small secondary" id="applyEstimatedMacroBtn">Applica Macro Stimati ai Campi</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">Registra un Pasto</div>
-        <label for="mealDesc">Descrizione pasto</label>
-        <input type="text" id="mealDesc" placeholder="Es. Riso basmati, pollo e olio EVO" />
-        <label for="mealPhoto">Foto del pasto (opzionale)</label>
+        <div class="card-title">Riconoscimento Foto & Registra Pasto</div>
+        <label for="mealPhoto">Foto del pasto (riconoscimento cibo con Groq vision)</label>
         <input type="file" id="mealPhoto" accept="image/*" />
         <img id="mealPreview" class="preview-img" alt="Anteprima pasto" />
-        <div class="row"><button class="btn ai-btn small" id="estimateMealBtn">Stima Macro con AI</button></div>
+        <label for="mealDesc">Descrizione o dettagli pasto</label>
+        <input type="text" id="mealDesc" placeholder="Es. Riso basmati, pollo e olio EVO" />
+        <div class="row"><button class="btn ai-btn small" id="estimateMealBtn">Stima Macro / Riconosci Foto con AI</button></div>
         <div class="two-col">
           <div><label for="mealKcal">Calorie (kcal)</label><input type="number" id="mealKcal" placeholder="550" /></div>
           <div><label for="mealPro">Proteine (g)</label><input type="number" id="mealPro" placeholder="40" /></div>
@@ -345,6 +343,18 @@
         </div>
         <div class="row"><button class="btn" id="addMealBtn">Salva Pasto</button></div>
       </div>
+
+      <div class="card">
+        <div class="card-title">Ricetta Fit con Quello Che Hai in Frigo</div>
+        <div class="muted">Scrivi gli ingredienti disponibili e ricevi una ricetta fit adatta alla tua fase.</div>
+        <label for="fridgeIngredients">Ingredienti in frigo / dispensa</label>
+        <input type="text" id="fridgeIngredients" placeholder="Es. Petto di pollo, albumi, zucchine, riso, yogurt greco" />
+        <div class="row">
+          <button class="btn ai-btn" id="generateFridgeRecipeBtn">Crea Ricetta Fit dal Frigo</button>
+        </div>
+        <div class="ai-box" id="fridgeRecipeBox">Inserisci gli ingredienti disponibili e tocca "Crea Ricetta Fit dal Frigo".</div>
+      </div>
+
       <div id="mealList"></div>
     </section>
 
@@ -392,8 +402,8 @@
 
         <label for="groqKeyInput">Groq API Key (gsk_...)</label>
         <input type="password" id="groqKeyInput" placeholder="Incolla qui la chiave Groq" />
-        <label for="groqModelInput">Modello Groq</label>
-        <input type="text" id="groqModelInput" value="openai/gpt-oss-20b" />
+        <label for="groqModelInput">Modello Groq (usa qwen/qwen3.8-27b per foto + testo)</label>
+        <input type="text" id="groqModelInput" value="qwen/qwen3.8-27b" />
 
         <label for="geminiKeyInput">Google AI Studio API Key (opzionale)</label>
         <input type="password" id="geminiKeyInput" placeholder="Incolla qui la chiave Gemini" />
@@ -416,17 +426,17 @@
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="workout"><span>Scheda</span></button>
-    <button class="nav-btn" data-tab="meals"><span>Pasti</span></button>
-    <button class="nav-btn" data-tab="physique"><span>Fisico</span></button>
-    <button class="nav-btn" data-tab="settings"><span>Config</span></button>
+    <button class="nav-btn active" data-tab="workout" aria-label="Scheda">🏋️</button>
+    <button class="nav-btn" data-tab="meals" aria-label="Pasti">🥗</button>
+    <button class="nav-btn" data-tab="physique" aria-label="Fisico">⚖️</button>
+    <button class="nav-btn" data-tab="settings" aria-label="Config">⚙️</button>
   </nav>
 
   <input type="file" id="exPhotoPicker" accept="image/*" style="display:none;" />
   <input type="file" id="backupFilePicker" accept="application/json" style="display:none;" />
 
   <script>
-    const STORAGE_KEY = "fitai_coach_m3_chart_v1";
+    const STORAGE_KEY = "fitai_coach_m3_groq_vision_v1";
     let pickingPhotoForExId = null;
     let attachedImages = { meal: null, phys: null };
     let remainingSec = 90;
@@ -583,13 +593,14 @@
       calOffsetDays: -4,
       aiProvider: "groq",
       groqKey: "",
-      groqModel: "openai/gpt-oss-20b",
+      groqModel: "qwen/qwen3.8-27b",
       apiKey: "",
       model: "gemini-3.8-flash",
       goalPhase: "Massa",
       splitSlot: initSlot,
       selectedDate: todayIso,
       workoutNotes: "",
+      fridgeIngredients: "",
       workoutTitle: monster3UpperLower[initSlot].title,
       workoutSubtitle: monster3UpperLower[initSlot].subtitle,
       exercises: monster3UpperLower[initSlot].exercises.map(function(ex, i) {
@@ -952,6 +963,7 @@
       document.getElementById("goalPhase").value = state.goalPhase || "Massa";
       document.getElementById("splitSlot").value = state.splitSlot || "Upper A";
       document.getElementById("workoutNotes").value = state.workoutNotes || "";
+      document.getElementById("fridgeIngredients").value = state.fridgeIngredients || "";
       document.getElementById("phaseBadge").textContent = (state.goalPhase || "Massa") + " - Upper/Lower";
       document.getElementById("workoutTitle").textContent = state.workoutTitle || "Scheda Attiva (Monster 3)";
       document.getElementById("workoutSubtitle").textContent = state.workoutSubtitle || "";
@@ -963,7 +975,7 @@
       renderPhysique();
       document.getElementById("aiProviderSelect").value = state.aiProvider || "groq";
       document.getElementById("groqKeyInput").value = state.groqKey || "";
-      document.getElementById("groqModelInput").value = state.groqModel || "openai/gpt-oss-20b";
+      document.getElementById("groqModelInput").value = state.groqModel || "qwen/qwen3.8-27b";
       document.getElementById("geminiKeyInput").value = state.apiKey || "";
       document.getElementById("geminiModelInput").value = state.model || "gemini-3.8-flash";
     }
@@ -1198,11 +1210,25 @@
       });
     }
 
-    async function callGroq(promptText) {
+    async function callGroq(promptText, imageObj) {
       const groqKey = (state.groqKey || "").trim();
       if (!groqKey) throw new Error('Inserisci la chiave Groq API in "API / Dati".');
-      const model = (state.groqModel || "openai/gpt-oss-20b").trim();
+      const model = (state.groqModel || "qwen/qwen3.8-27b").trim();
       const url = "https://api.groq.com/openai/v1/chat/completions";
+
+      let contentPayload = promptText;
+      if (imageObj && imageObj.data && imageObj.mimeType) {
+        contentPayload = [
+          { type: "text", text: promptText },
+          {
+            type: "image_url",
+            image_url: {
+              url: "data:" + imageObj.mimeType + ";base64," + imageObj.data
+            }
+          }
+        ];
+      }
+
       const maxRetries = 2;
       for (let attempt = 0; attempt <= maxRetries; attempt++) {
         const res = await fetch(url, {
@@ -1213,7 +1239,7 @@
           },
           body: JSON.stringify({
             model: model,
-            messages: [{ role: "user", content: promptText }],
+            messages: [{ role: "user", content: contentPayload }],
             temperature: 0.4
           })
         });
@@ -1265,7 +1291,7 @@
 
     async function callActiveAI(promptText, imageObj) {
       if ((state.aiProvider || "groq") === "groq") {
-        return await callGroq(promptText);
+        return await callGroq(promptText, imageObj);
       }
       return await callGemini(promptText, imageObj);
     }
@@ -1325,12 +1351,52 @@
     async function estimateMealWithAI() {
       const box = document.getElementById("mealAiBox");
       const desc = document.getElementById("mealDesc").value.trim();
-      if (!desc && !attachedImages.meal) { box.textContent = "Inserisci descrizione del pasto."; return; }
-      box.textContent = "Stima macro in corso...";
+      if (!desc && !attachedImages.meal) {
+        box.textContent = "Carica una foto del pasto oppure inserisci una descrizione.";
+        return;
+      }
+      box.textContent = attachedImages.meal
+        ? "Riconoscimento cibo dalla foto e stima macro in corso..."
+        : "Stima macro in corso...";
       try {
-        const prompt = "Stima KCAL, PROTEINE (g), CARBOIDRATI (g), GRASSI (g) per il pasto " + (desc ? '"' + desc + '" ' : "") + "in fase " + (state.goalPhase || "Massa") + ". Indica chiaramente i numeri per Kcal, Proteine, Carboidrati e Grassi.";
-        box.textContent = await callActiveAI(prompt, attachedImages.meal);
-      } catch (err) { box.textContent = "Errore: " + err.message; }
+        const prompt =
+          "Analizza questo pasto" +
+          (attachedImages.meal ? " visibile nella foto" : "") +
+          (desc ? ' (dettagli utente: "' + desc + '")' : "") +
+          " per un piano in fase " + (state.goalPhase || "Massa") +
+          ". Elenca prima i cibi riconosciuti e le porzioni stimate, poi indica chiaramente KCAL, PROTEINE (g), CARBOIDRATI (g) e GRASSI (g).";
+        const reply = await callActiveAI(prompt, attachedImages.meal);
+        box.textContent = reply;
+        if (!desc && reply) {
+          const firstLine = reply.split("\n").map(function(l) { return l.trim(); }).find(Boolean);
+          if (firstLine && !document.getElementById("mealDesc").value.trim()) {
+            document.getElementById("mealDesc").value = firstLine.slice(0, 80);
+          }
+        }
+      } catch (err) {
+        box.textContent = "Errore: " + err.message;
+      }
+    }
+
+    async function generateFridgeRecipeWithAI() {
+      const box = document.getElementById("fridgeRecipeBox");
+      const ing = document.getElementById("fridgeIngredients").value.trim();
+      state.fridgeIngredients = ing;
+      saveState();
+      if (!ing) {
+        box.textContent = "Scrivi almeno un paio di ingredienti che hai in frigo.";
+        return;
+      }
+      box.textContent = "Creazione ricetta fit in corso...";
+      try {
+        const prompt =
+          'Crea una ricetta fit pratica e gustosa usando principalmente questi ingredienti disponibili: "' + ing +
+          '". Fase nutrizionale attuale: ' + (state.goalPhase || "Massa") +
+          '. Indica: 1) Nome ricetta, 2) Ingredienti e quantità indicativa, 3) Preparazione rapida, 4) Stima KCAL, PROTEINE (g), CARBOIDRATI (g) e GRASSI (g).';
+        box.textContent = await callActiveAI(prompt, null);
+      } catch (err) {
+        box.textContent = "Errore: " + err.message;
+      }
     }
 
     async function analyzePhysiqueWithAI() {
@@ -1449,12 +1515,13 @@
     document.getElementById("applyEstimatedMacroBtn").addEventListener("click", applyEstimatedMacroToInputs);
     document.getElementById("addMealBtn").addEventListener("click", addMeal);
     document.getElementById("estimateMealBtn").addEventListener("click", estimateMealWithAI);
+    document.getElementById("generateFridgeRecipeBtn").addEventListener("click", generateFridgeRecipeWithAI);
     document.getElementById("addPhysiqueBtn").addEventListener("click", addPhysiqueLog);
     document.getElementById("analyzePhysiqueBtn").addEventListener("click", analyzePhysiqueWithAI);
     document.getElementById("saveApiBtn").addEventListener("click", function() {
       state.aiProvider = document.getElementById("aiProviderSelect").value || "groq";
       state.groqKey = document.getElementById("groqKeyInput").value.trim();
-      state.groqModel = (document.getElementById("groqModelInput").value.trim() || "openai/gpt-oss-20b");
+      state.groqModel = (document.getElementById("groqModelInput").value.trim() || "qwen/qwen3.8-27b");
       state.apiKey = document.getElementById("geminiKeyInput").value.trim();
       state.model = (document.getElementById("geminiModelInput").value.trim() || "gemini-3.8-flash");
       saveState();
